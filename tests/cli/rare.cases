@@ -1,0 +1,10 @@
+# Combinations that make little sense, see tools/parity-cases.sh
+no-core-plugin: -textui -low -choosePlugins -edu.umd.cs.findbugs.plugins.core LIB/slf4j-api-2.0.20.jar
+no-core-plugin-xml: -textui -low -xml:withMessages -choosePlugins -edu.umd.cs.findbugs.plugins.core LIB/slf4j-api-2.0.20.jar
+no-core-plugin-visitors: -textui -low -choosePlugins -edu.umd.cs.findbugs.plugins.core -visitors FindFloatMath LIB/slf4j-api-2.0.20.jar
+visitors-no-core-plugin: -textui -low -visitors FindFloatMath -choosePlugins -edu.umd.cs.findbugs.plugins.core LIB/slf4j-api-2.0.20.jar
+core-plugin: -textui -low -choosePlugins +edu.umd.cs.findbugs.plugins.core -visitors FindFloatMath LIB/slf4j-api-2.0.20.jar
+core-plugin-again: -textui -low -choosePlugins -edu.umd.cs.findbugs.plugins.core,+edu.umd.cs.findbugs.plugins.core LIB/slf4j-api-2.0.20.jar
+progress-no-classes: -textui -low -progress -noClassOk LIB/none.jar
+progress-no-classes-xml: -textui -low -progress -noClassOk -xml LIB/none.jar
+print-configuration-no-core: -textui -choosePlugins -edu.umd.cs.findbugs.plugins.core -printConfiguration

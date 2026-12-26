@@ -1,0 +1,85 @@
+LOW java/util/Iterator hasNext ()Z false
+MEDIUM_BAD_PRACTICE java/io/File createNewFile ()Z false
+MEDIUM_BAD_PRACTICE java/io/File delete ()Z false
+MEDIUM_BAD_PRACTICE java/io/File mkdir ()Z false
+MEDIUM_BAD_PRACTICE java/io/File mkdirs ()Z false
+MEDIUM_BAD_PRACTICE java/io/File renameTo (Ljava/io/File;)Z false
+MEDIUM_BAD_PRACTICE java/io/File setLastModified (J)Z false
+MEDIUM_BAD_PRACTICE java/io/File setReadOnly ()Z false
+MEDIUM_BAD_PRACTICE java/io/File setWritable (ZZ)Z false
+MEDIUM java/util/Enumeration hasMoreElements ()Z false
+MEDIUM java/security/MessageDigest digest ([B)[B false
+HIGH java/util/concurrent/locks/ReadWriteLock readLock ()Ljava/util/concurrent/locks/Lock; false
+HIGH java/util/concurrent/locks/ReadWriteLock writeLock ()Ljava/util/concurrent/locks/Lock; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/locks/Condition await (JLjava/util/concurrent/TimeUnit;)Z false
+MEDIUM java/util/concurrent/CountDownLatch await (JLjava/util/concurrent/TimeUnit;)Z false
+MEDIUM_BAD_PRACTICE java/util/concurrent/locks/Condition awaitUntil (Ljava/util/Date;)Z false
+MEDIUM_BAD_PRACTICE java/util/concurrent/locks/Condition awaitNanos (J)J false
+HIGH java/util/concurrent/Semaphore tryAcquire (JLjava/util/concurrent/TimeUnit;)Z false
+HIGH java/util/concurrent/Semaphore tryAcquire ()Z false
+HIGH java/util/concurrent/locks/Lock tryLock (JLjava/util/concurrent/TimeUnit;)Z false
+HIGH java/util/concurrent/locks/Lock newCondition ()Ljava/util/concurrent/locks/Condition; false
+HIGH java/util/concurrent/locks/Lock tryLock ()Z false
+MEDIUM_BAD_PRACTICE java/util/concurrent/BlockingQueue offer (Ljava/lang/Object;JLjava/util/concurrent/TimeUnit;)Z false
+MEDIUM_BAD_PRACTICE java/util/concurrent/BlockingQueue offer (Ljava/lang/Object;)Z false
+IGNORE java/util/concurrent/ConcurrentLinkedQueue offer (Ljava/lang/Object;)Z false
+IGNORE java/util/concurrent/DelayQueue offer (Ljava/lang/Object;)Z false
+LOW_BAD_PRACTICE java/util/concurrent/LinkedBlockingQueue offer (Ljava/lang/Object;)Z false
+IGNORE java/util/LinkedList offer (Ljava/lang/Object;)Z false
+LOW_BAD_PRACTICE java/util/Queue offer (Ljava/lang/Object;)Z false
+MEDIUM_BAD_PRACTICE java/util/concurrent/ArrayBlockingQueue offer (Ljava/lang/Object;)Z false
+MEDIUM_BAD_PRACTICE java/util/concurrent/SynchronousQueue offer (Ljava/lang/Object;)Z false
+IGNORE java/util/PriorityQueue offer (Ljava/lang/Object;)Z false
+IGNORE java/util/concurrent/PriorityBlockingQueue offer (Ljava/lang/Object;)Z false
+MEDIUM_BAD_PRACTICE java/util/concurrent/ExecutorService submit (Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future; false
+LOW_BAD_PRACTICE java/util/concurrent/ExecutorService submit (Ljava/lang/Runnable;)Ljava/util/concurrent/Future; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/ExecutorService submit (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/ThreadPoolExecutor submit (Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future; false
+LOW_BAD_PRACTICE java/util/concurrent/ThreadPoolExecutor submit (Ljava/lang/Runnable;)Ljava/util/concurrent/Future; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/ThreadPoolExecutor submit (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/ScheduledThreadPoolExecutor submit (Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future; false
+LOW_BAD_PRACTICE java/util/concurrent/ScheduledThreadPoolExecutor submit (Ljava/lang/Runnable;)Ljava/util/concurrent/Future; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/ScheduledThreadPoolExecutor submit (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/AbstractExecutorService submit (Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future; false
+LOW_BAD_PRACTICE java/util/concurrent/AbstractExecutorService submit (Ljava/lang/Runnable;)Ljava/util/concurrent/Future; false
+MEDIUM_BAD_PRACTICE java/util/concurrent/AbstractExecutorService submit (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false
+MEDIUM java/util/concurrent/BlockingQueue poll (JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object; false
+LOW java/util/Queue poll ()Ljava/lang/Object; false
+HIGH java/lang/String
+IGNORE java/lang/String getBytes (Ljava/lang/String;)[B false
+LOW java/lang/String charAt (I)C false
+LOW java/lang/String toString ()Ljava/lang/String; false
+LOW java/lang/String length ()I false
+LOW java/lang/String matches (Ljava/lang/String;)Z false
+MEDIUM java/lang/String intern ()Ljava/lang/String; false
+IGNORE java/lang/String <init> ([BLjava/lang/String;)V false
+LOW java/lang/String <init> (Ljava/lang/String;)V false
+LOW java/lang/String <init> ()V false
+HIGH java/math/BigDecimal
+IGNORE java/math/BigDecimal inflate ()Ljava/math/BigInteger; false
+MEDIUM java/math/BigDecimal precision ()I false
+IGNORE java/math/BigDecimal toBigIntegerExact ()Ljava/math/BigInteger; false
+IGNORE java/math/BigDecimal longValueExact ()J false
+IGNORE java/math/BigDecimal intValueExact ()I false
+IGNORE java/math/BigDecimal shortValueExact ()S false
+IGNORE java/math/BigDecimal byteValueExact ()B false
+IGNORE java/math/BigDecimal <init> (Ljava/lang/String;)V false
+IGNORE java/math/BigDecimal intValue ()I false
+IGNORE java/math/BigDecimal stripZerosToMatchScale (J)Ljava/math/BigDecimal; false
+HIGH java/math/BigInteger
+IGNORE java/math/BigInteger addOne ([IIII)I true
+IGNORE java/math/BigInteger subN ([I[II)I true
+IGNORE java/math/BigInteger <init> (Ljava/lang/String;)V false
+MEDIUM java/sql/Connection
+MEDIUM java/net/InetAddress
+IGNORE java/net/InetAddress getByName (Ljava/lang/String;)Ljava/net/InetAddress; true
+IGNORE java/net/InetAddress getAllByName (Ljava/lang/String;)[Ljava/net/InetAddress; true
+MEDIUM java/lang/ProcessBuilder redirectErrorStream ()Z false
+MEDIUM java/lang/ProcessBuilder redirectErrorStream ()Z false
+MEDIUM java/lang/ProcessBuilder redirectErrorStream ()Z false
+IGNORE com/google/common/base/Preconditions checkNotNull (Ljava/lang/Object;)Ljava/lang/Object; true
+MEDIUM jsr166z/forkjoin/ParallelArray
+MEDIUM jsr166z/forkjoin/ParallelLongArray
+MEDIUM jsr166z/forkjoin/ParallelDoubleArray
+MEDIUM java/sql/Statement executeQuery (Ljava/lang/String;)Ljava/sql/ResultSet; false
+MEDIUM java/sql/PreparedStatement executeQuery ()Ljava/sql/ResultSet; false

@@ -1,0 +1,22 @@
+name: Set up spotbugs-rs
+description: Installs spotbugs-rs, a fast unofficial port of SpotBugs, and adds it to PATH
+branding:
+  icon: search
+  color: blue
+inputs:
+  version:
+    description: Release to install, such as v0.1.0
+    default: latest
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        REQUESTED: ${{ inputs.version }}
+        ACTION: ${{ github.action_path }}
+        RUNNER_DIRECTORY: ${{ runner.temp }}
+      run: |
+        export INSTALL_DIR="$RUNNER_DIRECTORY/spotbugs-rs"
+        [ "$REQUESTED" = latest ] || export VERSION="$REQUESTED"
+        bash "$ACTION/install.sh"
+        echo "$INSTALL_DIR" >>"$GITHUB_PATH"

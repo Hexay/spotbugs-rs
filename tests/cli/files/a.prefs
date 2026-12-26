@@ -1,0 +1,9 @@
+#SpotBugs User Preferences
+detector_threshold=3
+effort=min
+excludefilter0=exclude.xml|true
+excludefilter1=missing.xml|false
+filter_settings=Low|BAD_PRACTICE,CORRECTNESS,PERFORMANCE,STYLE|false|18
+filter_settings_neg=NOISE|
+mergeSimilarWarnings=false
+run_at_full_build=true

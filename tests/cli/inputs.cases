@@ -1,0 +1,53 @@
+# Filters, forms of input and analysis errors, see tools/parity-cases.sh
+exclude: -textui -low -exclude FILES/exclude.xml -visitors VISITORS TESTCASES/testcases.jar
+exclude-gson: -textui -low -exclude FILES/exclude.xml -visitors VISITORS LIB/gson-2.14.0.jar
+include: -textui -low -include FILES/include.xml -visitors VISITORS TESTCASES/testcases.jar
+include-exclude: -textui -low -xml -exitcode -include FILES/include.xml -exclude FILES/exclude.xml -visitors VISITORS TESTCASES/testcases.jar
+include-empty: -textui -low -xml -include FILES/empty-filter.xml -visitors VISITORS LIB/gson-2.14.0.jar
+filter-missing: -textui -low -exclude nothing.xml -exitcode -visitors VISITORS LIB/gson-2.14.0.jar
+filter-missing-xml: -textui -low -exclude nothing.xml -xml:withMessages -visitors VISITORS LIB/gson-2.14.0.jar
+filter-wrong-root: -textui -low -xml -include FILES/not-a-filter.xml -visitors VISITORS LIB/gson-2.14.0.jar
+filter-malformed: -textui -low -xml -include FILES/malformed.xml -visitors VISITORS LIB/gson-2.14.0.jar
+filter-missing-attribute: -textui -low -xml -include FILES/missing-attribute.xml -visitors VISITORS LIB/gson-2.14.0.jar
+filter-bad-values: -textui -low -xml -include FILES/bad-values.xml -visitors VISITORS LIB/gson-2.14.0.jar
+filter-quiet: -textui -low -quiet -xml -exitcode -include nothing.xml -visitors VISITORS LIB/gson-2.14.0.jar
+baseline: -textui -low -excludeBugs FILES/baseline.xml -visitors VISITORS TESTCASES/testcases.jar
+baseline-missing: -textui -low -xml -excludeBugs nothing.xml -visitors VISITORS LIB/gson-2.14.0.jar
+baseline-wrong-root: -textui -low -xml -excludeBugs FILES/exclude.xml -visitors VISITORS LIB/gson-2.14.0.jar
+prefs: -textui -xml -userPrefs FILES/a.prefs -visitors VISITORS LIB/gson-2.14.0.jar
+prefs-overridden: -textui -low -maxRank 3 -userPrefs FILES/a.prefs -visitors VISITORS TESTCASES/testcases.jar
+class-file: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS FILES/classes/FloatMath.class
+class-files: -textui -low -xml:withMessages -visitors FindBugsSummaryStats,VISITORS FILES/classes/SelfFieldOperation.class FILES/classes/FloatMath.class FILES/classes/SelfFieldOperation.class
+directory: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS FILES/classes
+directory-testcases: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS TESTCASES/classes
+directory-with-archives: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS FILES
+war: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS FILES/web.war
+war-not-nested: -textui -low -xml -nested:false -visitors FindBugsSummaryStats,VISITORS FILES/web.war
+bad-classes: -textui -low -visitors FindBugsSummaryStats,VISITORS FILES/bad.jar
+bad-classes-xml: -textui -low -xml:withMessages -exitcode -visitors FindBugsSummaryStats,VISITORS FILES/bad.jar
+only-bad-classes: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS FILES/only-bad.jar
+only-bad-classes-exitcode: -textui -low -xml -exitcode -visitors FindBugsSummaryStats,VISITORS FILES/only-bad.jar
+two-jars: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar LIB/slf4j-api-2.0.20.jar
+same-jar-twice: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS LIB/slf4j-api-2.0.20.jar LIB/slf4j-api-2.0.20.jar
+missing-second-jar: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS LIB/slf4j-api-2.0.20.jar LIB/nothing.jar
+aux-classpath: -textui -low -xml:withMessages -auxclasspath LIB/slf4j-api-2.0.20.jar;LIB/log4j-api-2.26.1.jar;nothing.jar -visitors FindBugsSummaryStats,VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+aux-classpath-directory: -textui -low -xml -auxclasspath FILES -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+aux-classpath-from-file: -textui -low -xml -auxclasspathFromFile FILES/list.txt -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+aux-classpath-from-input: -textui -low -xml -auxclasspathFromInput -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar < @ROOT@/tests/cli/files/list.txt
+aux-is-input: -textui -low -xml -auxclasspath LIB/slf4j-api-2.0.20.jar -visitors FindBugsSummaryStats,VISITORS LIB/slf4j-api-2.0.20.jar
+analyze-from-file: -textui -low -xml -analyzeFromFile FILES/list.txt -visitors VISITORS LIB/slf4j-api-2.0.20.jar
+analyze-from-missing-file: -textui -low -xml -analyzeFromFile nothing.txt -visitors VISITORS
+xargs: -textui -low -xml -xargs -visitors VISITORS LIB/slf4j-api-2.0.20.jar < @ROOT@/tests/cli/files/list.txt
+source-path: -textui -low -emacs -sourcepath FILES;nothing -visitors VISITORS LIB/slf4j-api-2.0.20.jar
+source-path-testcases: -textui -low -emacs -sourcepath SOURCES -visitors VISITORS TESTCASES/testcases.jar
+source-path-xml: -textui -low -xml:withMessages -sourcepath SOURCES -visitors VISITORS TESTCASES/testcases.jar
+source-path-sarif: -textui -low -sarif -sourcepath SOURCES -visitors VISITORS TESTCASES/testcases.jar
+project: -textui -low -xml -visitors FindBugsSummaryStats,VISITORS -project FILES/project.fbp
+project-first: -textui -project FILES/project.fbp -low -xml -visitors FindBugsSummaryStats,VISITORS LIB/slf4j-api-2.0.20.jar
+project-suppression: -textui -project FILES/project.fbp -low -applySuppression -xml:withMessages -visitors VISITORS
+project-bad-extension: -textui -project FILES/list.txt -low -visitors VISITORS
+project-missing: -textui -project nothing.fbp -low -visitors VISITORS
+project-malformed: -textui -project FILES/malformed.xml -low -visitors VISITORS
+suppression-without-project: -textui -low -applySuppression -visitors VISITORS LIB/gson-2.14.0.jar
+redo: -textui -low -visitors VISITORS -redoAnalysis FILES/baseline.xml
+redo-missing: -textui -low -visitors VISITORS -redoAnalysis nothing.xml

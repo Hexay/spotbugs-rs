@@ -1,0 +1,18 @@
+# What can depend on the version of Java. Run with JDK=<directory> tools/parity-cases.sh
+text-slf4j: -textui -low LIB/slf4j-api-2.0.20.jar
+xml-slf4j: -textui -low -effort:max -xml:withMessages LIB/slf4j-api-2.0.20.jar
+xml-gson: -textui -low -xml:withMessages LIB/gson-2.14.0.jar
+text-dom4j: -textui -low LIB/dom4j-2.2.0.jar
+xml-dom4j: -textui -low -effort:max -xml:withMessages LIB/dom4j-2.2.0.jar
+xml-jaxen: -textui -low -effort:max -xml:withMessages LIB/jaxen-2.0.6.jar
+xml-commons-io: -textui -low -xml:withMessages LIB/commons-io-2.22.0.jar
+xml-testcases: -textui -low -xml:withMessages TESTCASES/testcases.jar
+html-slf4j: -textui -low -html LIB/slf4j-api-2.0.20.jar
+sarif-slf4j: -textui -low -sarif LIB/slf4j-api-2.0.20.jar
+missing-classes: -textui -low LIB/log4j-slf4j2-impl-2.26.1.jar
+errors: -textui -low -effort:max -experimental FILES/hidden-supertypes/Leaking.class
+errors-sarif: -textui -low -sarif FILES/hidden-supertypes/Leaking.class
+unknown-option: -textui -unknown LIB/slf4j-api-2.0.20.jar
+missing-jar: -textui -low LIB/nothing.jar
+unknown-stylesheet-of-several: -textui -low -html:nothing.xsl=@OUT@/a.html -xml=@OUT@/a.xml LIB/slf4j-api-2.0.20.jar
+unwritable: -textui -low -xml=@OUT@/no/a.xml LIB/slf4j-api-2.0.20.jar

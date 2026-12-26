@@ -1,0 +1,5 @@
+<FindBugsFilter>
+  <Match>
+    <Class role="CLASS_DEFAULT"/>
+  </Match>
+</FindBugsFilter>

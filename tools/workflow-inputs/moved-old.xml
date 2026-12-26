@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.10.5" sequence="0" timestamp="1510000000000" analysisTimestamp="1510000001000" release="m1">
+  <Project projectName="moved"/>
+  <BugInstance type="NP_ALWAYS_NULL" priority="2" abbrev="NP" category="CORRECTNESS">
+    <Class classname="old.pack.Node"/>
+    <Method classname="old.pack.Node" name="join" signature="(Lold/pack/Node;ILjava/lang/String;)Lold/pack/Node;" isStatic="false"/>
+  </BugInstance>
+  <BugInstance type="NP_ALWAYS_NULL" priority="2" abbrev="NP" category="CORRECTNESS">
+    <Class classname="old.pack.Node"/>
+    <Method classname="old.pack.Node" name="all" signature="([Lold/pack/Node;[[J)V" isStatic="false"/>
+  </BugInstance>
+  <BugInstance type="UWF_UNWRITTEN_FIELD" priority="3" abbrev="UwF" category="CORRECTNESS">
+    <Class classname="old.pack.Node"/>
+    <Field classname="old.pack.Node" name="next" signature="Lold/pack/Node;" isStatic="false"/>
+  </BugInstance>
+  <Errors errors="0" missingClasses="0"/>
+  <FindBugsSummary timestamp="Mon, 6 Nov 2017 20:26:40 +0000" total_classes="1" referenced_classes="2" total_bugs="3" total_size="30" num_packages="1">
+    <PackageStats package="old.pack" total_bugs="3" total_types="1" total_size="30"/>
+  </FindBugsSummary>
+</BugCollection>

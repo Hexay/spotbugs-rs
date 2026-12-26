@@ -1,0 +1,9 @@
+<FindBugsFilter>
+  <Match>
+    <Or>
+      <Class name="~org\.dom4j\.(io|util)\..*"/>
+      <Bug code="EI,EI2"/>
+    </Or>
+  </Match>
+  <Match><Confidence value="1"/></Match>
+</FindBugsFilter>

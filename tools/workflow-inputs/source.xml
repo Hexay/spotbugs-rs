@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.10.5" sequence="0" timestamp="1500000000000" analysisTimestamp="1500000001000" release="">
+  <Project>
+    <SrcDir>source/main</SrcDir>
+    <SrcDir>source/deep</SrcDir>
+  </Project>
+  <BugInstance type="DM_EXIT" priority="2" abbrev="Dm" category="BAD_PRACTICE">
+    <Class classname="p.q.A"><SourceLine classname="p.q.A" start="1" end="2" sourcefile="A.java"/></Class>
+    <Method classname="p.q.A" name="stop" signature="()V" isStatic="false"><SourceLine classname="p.q.A" start="1" end="2" sourcefile="A.java"/></Method>
+    <SourceLine classname="p.q.B$1" start="1" end="1"/>
+    <SourceLine classname="p.q.Lost" start="1" end="1" sourcefile="Lost.java"/>
+    <SourceLine classname="p.q.Lost" start="2" end="2" sourcefile="Lost.java"/>
+    <SourceLine classname="p.q.Unknown" sourcefile="Unknown.java"/>
+  </BugInstance>
+  <BugInstance type="DM_EXIT" priority="2" abbrev="Dm" category="BAD_PRACTICE">
+    <Class classname="Top"><SourceLine classname="Top" start="1" end="2" sourcefile="Top.java"/></Class>
+  </BugInstance>
+  <FindBugsSummary timestamp="Fri, 14 Jul 2017 03:40:00 +0100" total_classes="3" referenced_classes="4" total_bugs="2" total_size="6" num_packages="0"/>
+</BugCollection>

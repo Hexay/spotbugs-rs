@@ -1,0 +1,16 @@
+# All detectors with only some of the needed classes, see tools/parity-cases.sh
+only-bcel: -textui -low -auxclasspath LIB/bcel-6.13.0.jar LIB/spotbugs.jar
+without-bcel: -textui -low -auxclasspath LIB/asm-9.11.jar;LIB/asm-tree-9.11.jar;LIB/commons-lang3-3.21.0.jar LIB/spotbugs.jar
+log4j-core: -textui -low -auxclasspath LIB/log4j-api-2.26.1.jar LIB/log4j-core-2.26.1.jar
+xmlresolver: -textui -low -auxclasspath LIB/slf4j-api-2.0.20.jar LIB/xmlresolver-5.3.3.jar
+asm-commons: -textui -low -auxclasspath LIB/asm-9.11.jar LIB/asm-commons-9.11.jar
+log4j-slf4j: -textui -low -auxclasspath LIB/slf4j-api-2.0.20.jar LIB/log4j-slf4j2-impl-2.26.1.jar
+# Classes with a supertype that is missing, see tools/build-hidden-supertypes.sh
+hidden-text: -textui -low FILES/hidden-supertypes
+hidden-xml: -textui -low -effort:max -experimental -xml:withMessages FILES/hidden-supertypes
+hidden-html: -textui -low -html FILES/hidden-supertypes
+# Only one error: Java writes several in an order that changes from run to run.
+hidden-sarif: -textui -low -sarif FILES/hidden-supertypes/Leaking.class
+hidden-xdocs: -textui -low -xdocs FILES/hidden-supertypes
+hidden-emacs: -textui -low -emacs FILES/hidden-supertypes
+hidden-sorted: -textui -low -sortByClass FILES/hidden-supertypes

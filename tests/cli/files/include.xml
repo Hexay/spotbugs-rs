@@ -1,0 +1,17 @@
+<FindBugsFilter>
+  <Match>
+    <Bug pattern="~FE_.*,DM_NUMBER_CTOR"/>
+  </Match>
+  <Match>
+    <Not><Bug category="CORRECTNESS,STYLE"/></Not>
+    <And>
+      <Bug code="Dm,SBSC"/>
+      <Class name="~[A-M].*"/>
+    </And>
+  </Match>
+  <Match>
+    <Method returns="void"/>
+    <FirstVersion value="0" relOp="EQ"/>
+    <LastVersion value="0" relOp="LT"/>
+  </Match>
+</FindBugsFilter>

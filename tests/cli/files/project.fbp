@@ -1,0 +1,14 @@
+<Project projectName="Some &amp;amp; project">
+  <Jar>../../../resources/jsr305-3.0.2.jar</Jar>
+  <Jar>classes</Jar>
+  <AuxClasspathEntry>nothing/aux.jar</AuxClasspathEntry>
+  <SrcDir>.</SrcDir>
+  <SrcDir>nothing</SrcDir>
+  <WrkDir>ignored</WrkDir>
+  <SuppressionFilter>
+    <Match>
+      <Bug pattern="FE_FLOATING_POINT_EQUALITY"/>
+      <Class name="~F.*"/>
+    </Match>
+  </SuppressionFilter>
+</Project>

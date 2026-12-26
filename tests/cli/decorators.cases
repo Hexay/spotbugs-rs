@@ -1,0 +1,9 @@
+# The option -bugReporters, see tools/parity-cases.sh
+i18n: -textui -low -bugReporters SuppressI18N TESTCASES/testcases.jar
+i18n-selective: -textui -low -bugReporters +SelectivelySuppressI18N LIB/gson-2.14.0.jar
+max-rank: -textui -low -bugReporters edu.umd.cs.findbugs.bugReporter.MaxRank14 TESTCASES/testcases.jar
+multithreaded: -textui -low -xml -bugReporters SuppressMultithreaded,foo,SuppressMalicious,, TESTCASES/testcases.jar
+disabled: -textui -low -bugReporters -SuppressMalicious LIB/gson-2.14.0.jar
+both: -textui -low -bugReporters -SuppressMalicious,SuppressMalicious LIB/gson-2.14.0.jar
+empty-name: -textui -low -bugReporters foo,,bar LIB/gson-2.14.0.jar
+only-commas: -textui -low -bugReporters ,, LIB/gson-2.14.0.jar

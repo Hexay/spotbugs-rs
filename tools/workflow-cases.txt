@@ -1,0 +1,440 @@
+# For tools/parity-workflow.sh: [stdin=file] script args. $OUT is the directory for written files.
+
+# convertXmlToText
+convertXmlToText a.xml
+convertXmlToText b.xml.gz
+convertXmlToText t.xml
+stdin=b.xml convertXmlToText
+stdin=bad-text.xml convertXmlToText
+stdin=bad-root.xml convertXmlToText
+convertXmlToText -longBugCodes -rank -history history.xml
+convertXmlToText -rank -maxRank 10 t.xml
+convertXmlToText -maxRank 5 -summarizeMaxRank 15 a.xml
+convertXmlToText -maxRank 5 -summarizeMaxRank 15 a.xml $OUT/text.txt
+convertXmlToText -exitcode a.xml
+convertXmlToText -exitcode -maxRank 0 -summarizeMaxRank 0 a.xml
+convertXmlToText -applySuppression history.xml
+convertXmlToText history.xml
+convertXmlToText -html a.xml
+convertXmlToText -html history.xml $OUT/default.html
+convertXmlToText -html:fancy.xsl a.xml $OUT/fancy.html
+convertXmlToText -html:fancy-hist.xsl history.xml $OUT/hist.html
+convertXmlToText -html:plain.xsl history.xml
+convertXmlToText -html:color.xsl b.xml
+convertXmlToText -html:color.xsl five-classes.xml
+convertXmlToText -html:color.xsl a.xml $OUT/color.html
+convertXmlToText -html:summary.xsl b.xml
+convertXmlToText -html:none.xsl b.xml
+convertXmlToText -html -applySuppression history.xml
+convertXmlToText -html none.xml
+convertXmlToText -pluginList none.jar b.xml
+convertXmlToText -maxRank x b.xml
+convertXmlToText -maxRank
+convertXmlToText -nope
+convertXmlToText -help
+convertXmlToText a.xml b.xml c.xml
+convertXmlToText none.xml
+convertXmlToText b.xml none/x.txt
+convertXmlToText empty.xml
+convertXmlToText bad-text.xml
+convertXmlToText bad-root.xml
+convertXmlToText bad-open.xml
+
+# filterBugs
+filterBugs a.xml
+filterBugs a.xml $OUT/a.xml
+filterBugs a.xml $OUT/a.xml.gz
+filterBugs history.xml
+stdin=b.xml filterBugs -withMessages
+filterBugs -withMessages history.xml $OUT/h.xml
+filterBugs -withMessages:false a.xml $OUT/a.xml
+filterBugs -not -priority H a.xml $OUT/a.xml
+filterBugs -priority M t.xml $OUT/t.xml
+filterBugs -confidence 1 t.xml $OUT/t.xml
+filterBugs -priority X a.xml
+filterBugs -maxRank 14 -withMessages t.xml $OUT/t.xml
+filterBugs -maxRank x a.xml
+filterBugs -category CORRECTNESS t.xml $OUT/t.xml
+filterBugs -category C,S,NONE t.xml $OUT/t.xml
+filterBugs -category NONE a.xml $OUT/a.xml
+filterBugs -class org.dom4j.io a.xml $OUT/a.xml
+filterBugs -class ^org.dom4j.tree.*Element$,XPath a.xml $OUT/a.xml
+filterBugs -class Nothing b.xml $OUT/b.xml
+filterBugs -class p.q.A history.xml
+filterBugs -calls equals,String t.xml $OUT/t.xml
+filterBugs -bugPattern ^NP_ t.xml $OUT/t.xml
+filterBugs -hasField t.xml $OUT/t.xml
+filterBugs -hasField:false t.xml $OUT/t.xml
+filterBugs -hasLocal t.xml $OUT/t.xml
+filterBugs -knownSource:false t.xml $OUT/t.xml
+filterBugs -withSource a.xml $OUT/a.xml
+filterBugs -withSource -dontUpdateStats a.xml $OUT/a.xml
+filterBugs -withSource:false c.xml $OUT/c.xml
+filterBugs -hashChanged history.xml $OUT/h.xml
+filterBugs -hashChanged:false history.xml $OUT/h.xml
+filterBugs -sloppyUnique t.xml $OUT/t.xml
+filterBugs -sloppyUnique:false a.xml $OUT/a.xml
+filterBugs -excludeBugs b.xml a.xml $OUT/a.xml
+filterBugs -excludeBugs none.xml a.xml
+filterBugs -excludeBugs bad-text.xml a.xml
+filterBugs -include filter.xml a.xml $OUT/a.xml
+filterBugs -exclude filter.xml -withMessages a.xml $OUT/a.xml
+filterBugs -include filter.xml -exclude filter.xml a.xml $OUT/a.xml
+filterBugs -include none.xml a.xml
+filterBugs -exclude bad-text.xml a.xml
+filterBugs -hashes hashes.txt a.xml $OUT/a.xml
+filterBugs -hashes none.txt a.xml
+filterBugs -annotation text history.xml $OUT/h.xml
+filterBugs -notAProblem history.xml $OUT/h.xml
+filterBugs -shouldFix:false history.xml $OUT/h.xml
+filterBugs -active history.xml $OUT/h.xml
+filterBugs -active:false history.xml $OUT/h.xml
+filterBugs -applySuppression history.xml $OUT/h.xml
+filterBugs -purgeHistory history.xml $OUT/h.xml
+filterBugs -introducedByChange history.xml $OUT/h.xml
+filterBugs -removedByChange history.xml $OUT/h.xml
+filterBugs -newCode history.xml $OUT/h.xml
+filterBugs -removedCode history.xml $OUT/h.xml
+filterBugs -maxDuration 1 history.xml $OUT/h.xml
+filterBugs -first 1 history.xml $OUT/h.xml
+filterBugs -first r2 history.xml $OUT/h.xml
+filterBugs -first last history.xml $OUT/h.xml
+filterBugs -first 7/14/2015 history.xml $OUT/h.xml
+filterBugs -after 0 history.xml $OUT/h.xml
+filterBugs -after "Fri, 14 Aug 2015 03:40:00 GMT" history.xml $OUT/h.xml
+filterBugs -before -2 history.xml $OUT/h.xml
+filterBugs -before 10daysAgo history.xml $OUT/h.xml
+filterBugs -last 1 history.xml $OUT/h.xml
+filterBugs -fixed 2 history.xml $OUT/h.xml
+filterBugs -fixed 0 history.xml $OUT/h.xml
+filterBugs -present 1 history.xml $OUT/h.xml
+filterBugs -absent r1 history.xml $OUT/h.xml
+filterBugs -maybeMutated 2 history.xml $OUT/h.xml
+filterBugs -maybeMutated 1 history.xml $OUT/h.xml
+filterBugs -trimToVersion 1 history.xml $OUT/h.xml
+filterBugs -trimToVersion r2 -withMessages history.xml $OUT/h.xml
+filterBugs -trimToVersion 3 history.xml $OUT/h.xml
+filterBugs -trimToVersion -9 history.xml $OUT/h.xml
+filterBugs -trimToVersion never history.xml $OUT/h.xml
+filterBugs -first never history.xml
+filterBugs -present -9 history.xml $OUT/h.xml
+filterBugs -nope
+filterBugs -help
+filterBugs -class
+filterBugs a.xml b.xml c.xml
+filterBugs none.xml
+filterBugs bad-open.xml $OUT/x.xml
+filterBugs b.xml none/x.xml
+stdin=bad-text.xml filterBugs
+fb filter -priority H b.xml
+spotbugs -filterBugs -first never history.xml
+
+# unionBugs
+unionBugs a.xml c.xml
+unionBugs a.xml b.xml
+unionBugs -withMessages -output $OUT/u.xml b.xml a.xml c.xml
+unionBugs -output $OUT/u.xml.gz b.xml.gz th.xml t.xml
+unionBugs a.xml a.xml
+unionBugs history.xml b.xml history.xml
+unionBugs b.xml history.xml
+unionBugs history.xml next.xml
+unionBugs next.xml history.xml
+unionBugs next.xml gone.xml
+unionBugs gone.xml
+unionBugs -output $OUT/u.xml list.txt c.xml
+unionBugs -output $OUT/u.xml c.xml list.txt
+unionBugs c.xml none.txt
+unionBugs none.txt
+unionBugs none.xml bad-text.xml
+unionBugs none.xml b.xml bad-root.xml
+unionBugs
+unionBugs -help
+unionBugs -nope
+unionBugs -output
+unionBugs -output none/x.xml b.xml
+fb union b.xml c.xml
+spotbugs -unionBugs b.xml c.xml
+
+# computeBugHistory
+computeBugHistory a.xml b.xml
+computeBugHistory b.xml a.xml
+computeBugHistory -output $OUT/m.xml a.xml b.xml
+computeBugHistory -output $OUT/m.xml -withMessages b.xml a.xml b.xml c.xml a.xml
+computeBugHistory -output $OUT/m.xml t.xml th.xml t.xml
+computeBugHistory -output $OUT/m.xml th.xml t.xml
+computeBugHistory -output $OUT/m.xml -noResurrections a.xml b.xml a.xml
+computeBugHistory -output $OUT/m.xml -sloppyMatch t.xml th.xml
+computeBugHistory -output $OUT/m.xml -preciseMatch t.xml th.xml t.xml
+computeBugHistory -output $OUT/m.xml -precisePriorityMatch a.xml b.xml a.xml
+computeBugHistory -output $OUT/m.xml -maxRank 14 a.xml b.xml
+computeBugHistory -output $OUT/m.xml -quiet a.xml b.xml
+computeBugHistory -output $OUT/m.xml -overrideRevisionNames a.xml b.xml c.xml
+computeBugHistory -output $OUT/m.xml -overrideRevisionNames:false t.xml b.xml
+computeBugHistory -output $OUT/m.xml -overrideRevisionNames '.\a.xml' '.\b.xml'
+computeBugHistory -overrideRevisionNames '.\b.xml' b.xml
+computeBugHistory -overrideRevisionNames b.xml '.\b.xml'
+computeBugHistory -overrideRevisionNames b.xml b.xml
+computeBugHistory -output $OUT/m.xml -onlyMostRecent 2 a.xml b.xml c.xml
+computeBugHistory history.xml next.xml
+computeBugHistory -noPackageMoves history.xml next.xml
+computeBugHistory -preciseMatch history.xml next.xml
+computeBugHistory -sloppyMatch history.xml next.xml
+computeBugHistory -precisePriorityMatch history.xml next.xml
+computeBugHistory -noResurrections history.xml next.xml
+computeBugHistory -withMessages history.xml next.xml b.xml next.xml
+computeBugHistory moved-old.xml moved-new.xml
+computeBugHistory -noPackageMoves moved-old.xml moved-new.xml
+computeBugHistory -sloppyMatch moved-old.xml moved-new.xml
+computeBugHistory -preciseMatch moved-old.xml moved-new.xml
+computeBugHistory gone.xml next.xml
+computeBugHistory next.xml history.xml
+computeBugHistory history.xml
+computeBugHistory -output $OUT/m.xml empty.xml none.xml a.xml empty.xml b.xml
+computeBugHistory -output $OUT/m.xml bad-text.xml a.xml
+computeBugHistory -output $OUT/m.xml a.xml bad-text.xml
+computeBugHistory a.xml bad-root.xml
+computeBugHistory -output $OUT/m.xml none.xml
+computeBugHistory none.xml empty.xml
+computeBugHistory bad-text.xml
+computeBugHistory -maxRank x a.xml
+computeBugHistory -onlyMostRecent
+computeBugHistory
+computeBugHistory -help
+computeBugHistory -nope
+computeBugHistory -output none/m.xml b.xml
+fb merge b.xml next.xml
+spotbugs -computeBugHistory b.xml next.xml
+
+# setBugDatabaseInfo
+setBugDatabaseInfo b.xml
+stdin=b.xml setBugDatabaseInfo -name new
+setBugDatabaseInfo -name "r & 1" -projectName "p<q" history.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp "Fri, 14 Jul 2017 03:40:00 GMT" b.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp "14 July 2017 3:40 pm" b.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp 7/14/17 b.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp "14 July 1970 3:40 pm" b.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp "1 April 1984" b.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp "31 March 2024 1:30" b.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp "27 October 2024 1:30" b.xml $OUT/s.xml
+setBugDatabaseInfo -timestamp yesterday b.xml $OUT/s.xml
+setBugDatabaseInfo -resetSource history.xml $OUT/s.xml
+setBugDatabaseInfo -resetProject history.xml $OUT/s.xml
+setBugDatabaseInfo -source src3 -source . -source 'C:\abs' -source http://x/y history.xml $OUT/s.xml
+setBugDatabaseInfo -resetSource -source src history.xml $OUT/s.xml
+setBugDatabaseInfo -purgeStats history.xml $OUT/s.xml
+setBugDatabaseInfo -purgeClassStats history.xml $OUT/s.xml
+setBugDatabaseInfo -purgeMissingClasses history.xml $OUT/s.xml
+setBugDatabaseInfo -suppress filter.xml history.xml $OUT/s.xml
+setBugDatabaseInfo -suppress none.xml history.xml $OUT/s.xml
+setBugDatabaseInfo -suppress bad-text.xml history.xml $OUT/s.xml
+setBugDatabaseInfo -lastVersion r1 history.xml $OUT/s.xml
+setBugDatabaseInfo -lastVersion 3 history.xml $OUT/s.xml
+setBugDatabaseInfo -lastVersion never history.xml $OUT/s.xml
+setBugDatabaseInfo -lastVersion -9 history.xml $OUT/s.xml
+setBugDatabaseInfo -withMessages history.xml $OUT/s.xml
+setBugDatabaseInfo -findSource source history.xml $OUT/s.xml
+setBugDatabaseInfo -findSource source -findSource . history.xml
+setBugDatabaseInfo -findSource none history.xml $OUT/s.xml
+setBugDatabaseInfo a.xml b.xml c.xml
+setBugDatabaseInfo -help
+setBugDatabaseInfo -nope
+setBugDatabaseInfo -name
+setBugDatabaseInfo none.xml
+stdin=empty.xml setBugDatabaseInfo
+fb set -name x b.xml
+spotbugs -setInfo -name x b.xml
+
+# listBugDatabaseInfo
+listBugDatabaseInfo a.xml b.xml c.xml history.xml
+listBugDatabaseInfo -formatDates a.xml history.xml next.xml
+stdin=history.xml listBugDatabaseInfo
+stdin=history.xml listBugDatabaseInfo -formatDates
+listBugDatabaseInfo a.xml none.xml
+stdin=empty.xml listBugDatabaseInfo
+listBugDatabaseInfo -help
+listBugDatabaseInfo -nope
+spotbugs -listBugDatabaseInfo b.xml
+
+# printAppVersion
+printAppVersion a.xml
+printAppVersion history.xml
+printAppVersion
+printAppVersion a.xml b.xml
+printAppVersion none.xml
+spotbugs -printAppVersion b.xml
+
+# fb errors
+fb errors history.xml
+fb errors a.xml
+fb errors
+fb errors none.xml
+
+# defectDensity
+defectDensity a.xml
+defectDensity t.xml
+defectDensity c.xml
+defectDensity next.xml
+defectDensity -help
+defectDensity a.xml b.xml
+defectDensity none.xml
+stdin=b.xml defectDensity
+stdin=empty.xml defectDensity
+spotbugs -defectDensity b.xml
+
+# addMessages
+addMessages b.xml $OUT/m.xml
+addMessages a.xml $OUT/m.xml
+addMessages th.xml $OUT/m.xml
+addMessages history.xml $OUT/m.xml
+addMessages next.xml $OUT/m.xml
+addMessages b.xml none/m.xml
+addMessages none.xml $OUT/m.xml
+addMessages bad-text.xml $OUT/m.xml
+addMessages b.xml
+fb addMessages gone.xml $OUT/m.xml
+spotbugs -addMessages source.xml $OUT/m.xml
+
+# xpathFind (Git Bash takes an expression that starts with one slash for a file name)
+xpathFind b.xml //BugCollection/Errors
+xpathFind b.xml "//BugInstance[@priority='1']"
+xpathFind b.xml "//BugInstance[position() < 3]/@type"
+xpathFind b.xml "//BugInstance[Class/@classname='org.dom4j.tree.DefaultElement']/Method"
+xpathFind a.xml "//Message[contains(., 'org.dom4j.io')]"
+xpathFind a.xml "//ShortMessage/text()"
+xpathFind a.xml "//ClassStats[@bugs > 3 and not(@interface = 'true')]"
+xpathFind b.xml "//BugCollection/BugInstance[last()]/*"
+xpathFind b.xml //BugCollection/nothing
+xpathFind history.xml "//UserAnnotation | //AppVersion"
+xpathFind history.xml "count(//BugInstance)"
+xpathFind history.xml "//BugInstance["
+xpathFind none.xml //a
+xpathFind bad-text.xml //a
+xpathFind bad-open.xml //a
+xpathFind b.xml "//Class["
+xpathFind
+xpathFind b.xml
+
+# Experimental programs
+churn history.xml
+churn -fixRate 30 history.xml $OUT/churn.txt
+churn -fixRate 80 a.xml
+stdin=b.xml churn
+churn -fixRate x
+churn none.xml
+churn -help
+treemapVisualization t.xml
+treemapVisualization a.xml
+stdin=history.xml treemapVisualization
+treemapVisualization none.xml
+obfuscate history.xml $OUT/o.xml
+obfuscate a.xml
+obfuscate t.xml $OUT/o.xml
+stdin=b.xml obfuscate
+obfuscate none.xml
+obfuscate a.xml b.xml c.xml
+obfuscate -help
+
+# printClass
+printClass $TESTS/testcases.jar
+printClass -constants $ORACLE/lib/jaxen-2.0.6.jar
+printClass -constants -code $ORACLE/lib/asm-9.11.jar module-info org.objectweb.asm.Attribute
+printClass -code $ORACLE/lib/gson-2.14.0.jar
+printClass -zip $ORACLE/lib/log4j-core-2.26.1.jar util.
+printClass -constants $ORACLE/lib/Saxon-HE-12.10.jar net.sf.saxon.expr.parser
+printClass $TESTS/classes/lambdas/Issue20.class none.txt
+printClass -super $TESTS/classes/lambdas/Issue20.class
+printClass -super $ORACLE/lib/gson-2.14.0.jar reflect
+printClass -nope $ORACLE/lib/jaxen-2.0.6.jar Nothing
+printClass
+printClass Foo
+printClass none.class
+printClass none.jar
+printClass bad.class
+printClass empty.xml/x.jar
+printClass -zip
+printClass ""
+fb dis $TESTS/classes/lambdas/Issue338.class
+
+# rejarForAnalysis
+rejarForAnalysis -analyzeOnly $ORACLE/lib/dom4j-2.2.0.jar
+rejarForAnalysis -analyzeOnly $ORACLE/lib/dom4j-2.2.0.jar $ORACLE/lib/dom4j-2.2.0.jar $ORACLE/lib/jaxen-2.0.6.jar
+rejarForAnalysis -analyzeOnly -prefix org.dom4j.io,org.jaxen $ORACLE/lib/dom4j-2.2.0.jar $ORACLE/lib/jaxen-2.0.6.jar
+rejarForAnalysis -analyzeOnly -exclude org.dom4j.io, $ORACLE/lib/dom4j-2.2.0.jar
+rejarForAnalysis -analyzeOnly -excludePattern Element,^org.jaxen.expr $ORACLE/lib/dom4j-2.2.0.jar $ORACLE/lib/jaxen-2.0.6.jar
+rejarForAnalysis -analyzeOnly -prefix nothing $ORACLE/lib/dom4j-2.2.0.jar
+rejarForAnalysis -analyzeOnly -maxAge 1 $ORACLE/lib/dom4j-2.2.0.jar none.jar
+rejarForAnalysis -analyzeOnly -maxAge 0 $TESTS/testcases.jar
+rejarForAnalysis -analyzeOnly -ignoreTimestamps $ORACLE/lib/asm-9.11.jar $TESTS/testcases.jar
+rejarForAnalysis -analyzeOnly none.jar empty.xml b.xml $ORACLE/lib
+rejarForAnalysis -analyzeOnly -inputFileList list.txt
+rejarForAnalysis -analyzeOnly -inputFileList none.txt
+rejarForAnalysis -analyzeOnly -auxFileList none.txt a.jar
+stdin=list.txt rejarForAnalysis -analyzeOnly
+rejarForAnalysis none.jar
+rejarForAnalysis -outputDir $OUT $ORACLE/lib/dom4j-2.2.0.jar
+rejarForAnalysis -outputDir $OUT $ORACLE/lib/jaxen-2.0.6.jar $ORACLE/lib/commons-io-2.22.0.jar $ORACLE/lib/asm-9.11.jar
+rejarForAnalysis -outputDir $OUT -maxClasses 60 $ORACLE/lib/dom4j-2.2.0.jar $ORACLE/lib/jaxen-2.0.6.jar
+rejarForAnalysis -outputDir $OUT -maxClasses 300 $ORACLE/lib/commons-io-2.22.0.jar $ORACLE/lib/dom4j-2.2.0.jar
+rejarForAnalysis -outputDir $OUT -maxClasses 0 $ORACLE/lib/asm-9.11.jar
+rejarForAnalysis -outputDir $OUT -maxClasses -5 $ORACLE/lib/asm-9.11.jar
+rejarForAnalysis -outputDir $OUT -prefix org.jaxen.expr -auxFileList jars.txt $ORACLE/lib/jaxen-2.0.6.jar
+rejarForAnalysis -outputDir $OUT -exclude org.dom4j.io -excludePattern Element $ORACLE/lib/dom4j-2.2.0.jar
+rejarForAnalysis -outputDir $OUT -prefix nothing $ORACLE/lib/dom4j-2.2.0.jar
+rejarForAnalysis -outputDir $OUT -ignoreTimestamps $ORACLE/lib/asm-9.11.jar $TESTS/testcases.jar
+rejarForAnalysis -outputDir $OUT/none $ORACLE/lib/asm-9.11.jar
+rejarForAnalysis -maxClasses x
+rejarForAnalysis -help
+rejarForAnalysis -nope
+spotbugs -rejar -analyzeOnly $ORACLE/lib/jaxen-2.0.6.jar
+
+# copyBuggySource
+copyBuggySource source.xml $OUT
+copyBuggySource source.xml $OUT/s.zip
+copyBuggySource source.xml $OUT/s.z0p.gz
+copyBuggySource source.xml $OUT/none/s.zip
+copyBuggySource packed.xml $OUT
+copyBuggySource packed.xml $OUT/s.zip
+copyBuggySource packed.xml $OUT/s.z0p.gz
+copyBuggySource packed.xml packed.zip
+copyBuggySource source.xml full
+copyBuggySource source.xml none
+copyBuggySource source.xml a.xml
+copyBuggySource source.xml
+copyBuggySource none.xml $OUT
+copyBuggySource b.xml $OUT
+spotbugs -copyBS source.xml $OUT
+
+# mineBugHistory
+mineBugHistory history.xml
+mineBugHistory -formatDates history.xml
+mineBugHistory -noTabs history.xml
+mineBugHistory -noTabs -formatDates history.xml
+mineBugHistory -xml history.xml
+mineBugHistory -xml -formatDates history.xml $OUT/h.xml
+mineBugHistory -summary history.xml
+mineBugHistory -xml -summary a.xml $OUT/h.txt
+mineBugHistory gone.xml
+mineBugHistory -noTabs gone.xml
+mineBugHistory -xml -formatDates gone.xml
+stdin=history.xml mineBugHistory
+mineBugHistory -help
+mineBugHistory -nope
+mineBugHistory a.xml b.xml c.xml
+mineBugHistory none.xml
+mineBugHistory b.xml none/h.txt
+fb history history.xml
+spotbugs -mineBugHistory history.xml
+
+# Other ways to start a program
+spotbugs -xmltotext -rank b.xml
+spotbugs -printClass a
+spotbugs -xpathFind a
+fb
+fb help
+fb version
+fb version -release
+fb version -x
+fb nope
+fb list -rank b.xml
+fb list none.xml
+fb list -nope

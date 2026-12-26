@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+  <!-- One of each kind of matcher, on the test cases and Gson. -->
+  <Match>
+    <Class name="com.google.gson.internal.LinkedTreeMap"/>
+  </Match>
+  <Match>
+    <Class name="~.*\.stream\.Json(Reader|Writer)"/>
+    <Bug pattern="SBSC_USE_STRINGBUFFER_CONCATENATION,FL_MATH_USING_FLOAT_PRECISION"/>
+  </Match>
+  <Match>
+    <Bug code="FE"/>
+    <Or>
+      <Method name="equals" params="java.lang.Object" returns="boolean"/>
+      <Method name="~test.*"/>
+      <Method name="compare" params="double,double" returns="int"/>
+    </Or>
+  </Match>
+  <Match>
+    <Bug category="PERFORMANCE"/>
+    <Priority value="3"/>
+    <Not>
+      <Package name="com.google.gson.internal"/>
+    </Not>
+  </Match>
+  <Match>
+    <Rank value="17"/>
+    <Source name="~.*[Ff]loat.*\.java"/>
+  </Match>
+  <Match>
+    <Field name="~x.*" type="int"/>
+  </Match>
+  <Match>
+    <Local name="f"/>
+    <Confidence value="2"/>
+  </Match>
+  <Match class="SelfFieldOperation"/>
+  <Match classregex="Sel.*Operation"/>
+  <Match disabled="true">
+    <Bug pattern="~.*"/>
+  </Match>
+</FindBugsFilter>

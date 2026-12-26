@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BugCollection version="4.10.5" sequence="0" timestamp="1700000000000" analysisTimestamp="1700000000000" release="">
+  <Project projectName="three"/>
+  <BugInstance type="NM_SAME_SIMPLE_NAME_AS_SUPERCLASS" priority="1" rank="15" abbrev="Nm" category="BAD_PRACTICE">
+    <Class classname="example.One"/>
+  </BugInstance>
+  <BugInstance type="NM_SAME_SIMPLE_NAME_AS_SUPERCLASS" priority="2" rank="16" abbrev="Nm" category="BAD_PRACTICE">
+    <Class classname="example.with.a.very.long.package.name.that.fills.the.whole.line.of.the.message.and.more.First"/>
+    <Class classname="example.Second"/>
+    <Class classname="example.with.another.long.package.name.for.the.third.of.these.classes.Third"/>
+    <Class classname="example.Fourth"/>
+    <Class classname="example.Fifth"/>
+  </BugInstance>
+</BugCollection>

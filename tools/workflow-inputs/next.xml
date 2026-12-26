@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.10.5" sequence="0" timestamp="1510000000000" analysisTimestamp="1510000001000" release="r4">
+  <Project projectName="with history">
+    <Jar>lib/c.jar</Jar>
+  </Project>
+  <BugInstance type="NP_NULL_ON_SOME_PATH" priority="2" abbrev="NP" category="CORRECTNESS">
+    <Class classname="p.q.A"/>
+    <Method classname="p.q.A" name="run" signature="(Ljava/lang/String;I)V" isStatic="false"/>
+    <LocalVariable name="?" register="1" pc="7" role="LOCAL_VARIABLE_VALUE_OF"/>
+    <SourceLine classname="p.q.A" start="15" end="15" startBytecode="7" endBytecode="7" sourcefile="A.java"/>
+  </BugInstance>
+  <BugInstance type="NP_ALWAYS_NULL" priority="2" abbrev="NP" category="CORRECTNESS">
+    <Class classname="x.y.Gone"/>
+    <Method classname="x.y.Gone" name="&lt;init&gt;" signature="()V" isStatic="false"/>
+  </BugInstance>
+  <BugInstance type="UWF_UNWRITTEN_FIELD" priority="3" abbrev="UwF" category="CORRECTNESS">
+    <Class classname="new.pack.B"/>
+    <Field classname="new.pack.B" name="f" signature="[Ljava/util/List;" isStatic="true"/>
+    <Int value="5"/>
+    <String value="a&amp;amp;b" role="STRING_CONSTANT"/>
+    <Type descriptor="Ljava/util/Map;" role="TYPE_FOUND"/>
+  </BugInstance>
+  <BugInstance type="DM_EXIT" priority="1" abbrev="Dm" category="BAD_PRACTICE">
+    <Class classname="Top"/>
+    <Method classname="Top" name="main" signature="([Ljava/lang/String;)V" isStatic="true"/>
+    <SourceLine classname="Top" start="5" end="5" sourcefile="Top.java"/>
+  </BugInstance>
+  <BugInstance type="DM_EXIT" priority="3" abbrev="Dm" category="BAD_PRACTICE">
+    <Class classname="Top"/>
+    <Method classname="Top" name="main" signature="([Ljava/lang/String;)V" isStatic="true"/>
+    <SourceLine classname="Top" start="9" end="9" sourcefile="Top.java"/>
+  </BugInstance>
+  <Errors errors="1" missingClasses="1">
+    <Error>
+      <ErrorMessage>second error</ErrorMessage>
+    </Error>
+    <MissingClass>b.Missing</MissingClass>
+  </Errors>
+  <FindBugsSummary timestamp="Mon, 6 Nov 2017 20:26:40 +0000" total_classes="5" referenced_classes="40" total_bugs="5" total_size="300" num_packages="2">
+    <PackageStats package="p.q" total_bugs="1" total_types="2" total_size="200"/>
+    <PackageStats package="x.y" total_bugs="1" total_types="3" total_size="100"/>
+  </FindBugsSummary>
+</BugCollection>

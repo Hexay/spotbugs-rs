@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Run by tools/parity-ant.sh with -Dhome=<installation>, -Dclasses=<folder>, -Dout=<folder>. -->
+<project name="uses-spotbugs" default="check">
+  <taskdef resource="edu/umd/cs/findbugs/anttask/tasks.properties" classpath="${home}/lib/spotbugs-ant.jar"/>
+
+  <macrodef name="check">
+    <attribute name="format"/>
+    <attribute name="file"/>
+    <sequential>
+      <spotbugs home="${home}" output="@{format}" outputFile="${out}/@{file}" effort="max" reportLevel="low"
+                projectName="with &quot;quotes&quot; and blanks" maxRank="20" setExitCode="true"
+                jvmargs="-Dspotbugs.rs.verbose=true" warningsProperty="warnings">
+        <auxClasspath path="${home}/lib/jsr305-3.0.2.jar:${home}/lib/slf4j-api-2.0.20.jar"/>
+        <sourcePath path="${sources}"/>
+        <class location="${classes}"/>
+      </spotbugs>
+      <echo message="@{format} warnings: ${warnings}"/>
+    </sequential>
+  </macrodef>
+
+  <target name="check">
+    <check format="xml:withMessages" file="report.xml"/>
+    <check format="html" file="report.html"/>
+    <check format="text" file="report.txt"/>
+    <check format="emacs" file="report.emacs"/>
+    <check format="xdocs" file="report.xdoc"/>
+  </target>
+</project>

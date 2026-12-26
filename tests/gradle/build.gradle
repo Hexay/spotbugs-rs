@@ -1,0 +1,29 @@
+// Run by tools/parity-gradle.sh, with -Plib=<directory of spotbugs.jar and its libraries>.
+plugins {
+    id 'java'
+    id 'com.github.spotbugs' version '6.5.15'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    spotbugs fileTree(dir: lib, include: '*.jar')
+}
+
+spotbugs {
+    ignoreFailures = true
+    showStackTraces = false
+    effort = com.github.spotbugs.snom.Effort.valueOf('MAX')
+    reportLevel = com.github.spotbugs.snom.Confidence.valueOf('LOW')
+}
+
+tasks.named('spotbugsMain') {
+    jvmArgs = ['-Dspotbugs.rs.verbose=true']
+    reports {
+        create('xml') { required = true }
+        create('html') { required = true }
+        create('sarif') { required = true }
+    }
+}

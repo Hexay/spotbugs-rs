@@ -1,0 +1,228 @@
+Default METHOD java.lang.String NONNULL
+Field java.lang.System out Ljava/io/PrintStream; true NONNULL
+Field java.lang.System err Ljava/io/PrintStream; true NONNULL
+Field java.lang.System in Ljava/io/InputStream; true NONNULL
+Field java.math.BigInteger ZERO Ljava/math/BigInteger; true NONNULL
+Field java.math.BigInteger ONE Ljava/math/BigInteger; true NONNULL
+Field java.math.BigInteger TEN Ljava/math/BigInteger; true NONNULL
+Method java.nio.file.Files probeContentType (Ljava/nio/file/Path;)Ljava/lang/String; true CHECK_FOR_NULL
+Method java.nio.file.Path getRoot ()Ljava/nio/file/Path; false CHECK_FOR_NULL
+Method java.nio.file.Path getFileName ()Ljava/nio/file/Path; false CHECK_FOR_NULL
+Method java.nio.file.Path getParent ()Ljava/nio/file/Path; false CHECK_FOR_NULL
+Method java.io.File list ()[Ljava/lang/String; false CHECK_FOR_NULL
+Method java.io.File list (Ljava/io/FilenameFilter;)[Ljava/lang/String; false CHECK_FOR_NULL
+Method java.io.File listFiles ()[Ljava/io/File; false CHECK_FOR_NULL
+Method java.io.File listFiles (Ljava/io/FilenameFilter;)[Ljava/io/File; false CHECK_FOR_NULL
+Method java.io.File listFiles (Ljava/io/FileFilter;)[Ljava/io/File; false CHECK_FOR_NULL
+Method java.lang.ref.ReferenceQueue poll ()Ljava/lang/ref/Reference; false CHECK_FOR_NULL
+Method java.lang.ref.Reference get ()Ljava/lang/Object; false CHECK_FOR_NULL
+Method java.lang.Class newInstance ()Ljava/lang/Object; false NONNULL
+Method java.lang.Class forName (Ljava/lang/String;)Ljava/lang/Class; true NONNULL
+Method java.lang.reflect.Method getParameterTypes ()[Ljava/lang/Class; false NONNULL
+Method java.lang.Object clone ()Ljava/lang/Object; false NONNULL
+Method java.lang.Object toString ()Ljava/lang/String; false NONNULL
+Method java.lang.Object getClass ()Ljava/lang/Class; false NONNULL
+MethodParameter java.lang.Object equals (Ljava/lang/Object;)Z false 0 CHECK_FOR_NULL
+MethodParameter java.util.Arrays asList ([Ljava/lang/Object;)Ljava/util/List; true 0 NONNULL
+MethodParameter java.lang.Integer <init> (Ljava/lang/String;)V false 0 NONNULL
+MethodParameter java.lang.Integer parseInt (Ljava/lang/String;I)I true 0 NONNULL
+MethodParameter java.lang.Integer parseInt (Ljava/lang/String;)I true 0 NONNULL
+Method java.nio.channels.SocketChannel open ()Ljava/nio/channels/SocketChannel; true NONNULL
+Method java.sql.Statement executeQuery (Ljava/lang/String;)Ljava/sql/ResultSet; false NONNULL
+Method java.sql.PreparedStatement executeQuery ()Ljava/sql/ResultSet; false NONNULL
+Method java.sql.Connection prepareStatement (Ljava/lang/String;)Ljava/sql/PreparedStatement; false NONNULL
+Default METHOD java.sql.DatabaseMetaData NONNULL
+Method java.sql.DatabaseMetaData getConnection ()Ljava/sql/Connection; false NULLABLE
+Method java.sql.DatabaseMetaData getAttributes (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/sql/ResultSet; false NULLABLE
+Method java.sql.DatabaseMetaData getColumns (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/sql/ResultSet; false NULLABLE
+Method java.sql.DatabaseMetaData getSuperTables (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/sql/ResultSet; false NULLABLE
+Method java.sql.DatabaseMetaData getSuperTypes (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/sql/ResultSet; false NULLABLE
+Method java.sql.DatabaseMetaData getTimeDateFunctions ()Ljava/lang/String; false NULLABLE
+Method java.sql.DatabaseMetaData getTypeInfo ()Ljava/sql/ResultSet; false NULLABLE
+Method java.sql.DatabaseMetaData getURL ()Ljava/lang/String; false NULLABLE
+Default PARAMETER java.util.concurrent.package-info NONNULL
+Default PARAMETER java.util.concurrent.CopyOnWriteArrayList UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.CopyOnWriteArraySet UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ConcurrentLinkedQueue$Node UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.Exchanger UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.FutureTask UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.LinkedBlockingQueue$Node UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.SynchronousQueue$WaitQueue UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.SynchronousQueue$Node UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ThreadPoolExecutor$Worker UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.AbstractExecutorService UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ConcurrentSkipListMap$ConcurrentSkipListSubMap UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ConcurrentSkipListMap$HeadIndex UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ConcurrentSkipListMap$Index UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ConcurrentSkipListMap$Node UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ConcurrentSkipListMap$SubMap UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.ConcurrentSkipListSet$ConcurrentSkipListSubSet UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.LinkedBlockingDeque$Node UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.SynchronousQueue$TransferQueue UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.SynchronousQueue$TransferQueue$QNode UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.SynchronousQueue$TransferStack UNKNOWN_NULLNESS
+Default PARAMETER java.util.concurrent.SynchronousQueue$Transferer UNKNOWN_NULLNESS
+MethodParameter java.util.concurrent.ConcurrentMap containsKey (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.concurrent.ConcurrentMap containsValue (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.concurrent.ConcurrentMap get (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.concurrent.ConcurrentMap remove (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.concurrent.ConcurrentMap put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.concurrent.ConcurrentMap put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 1 NONNULL
+MethodParameter java.util.concurrent.ConcurrentHashMap remove (Ljava/lang/Object;Ljava/lang/Object;)Z false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ConcurrentHashMap setEntryAt ([Ljava/util/concurrent/ConcurrentHashMap$HashEntry;ILjava/util/concurrent/ConcurrentHashMap$HashEntry;)V false 1 NULLABLE
+MethodParameter java.util.concurrent.ForkJoinPool <init> (ILjava/util/concurrent/ForkJoinPool$ForkJoinWorkerThreadFactory;Ljava/lang/Thread$UncaughtExceptionHandler;Z)V false 1 NONNULL
+MethodParameter java.util.concurrent.ForkJoinPool <init> (ILjava/util/concurrent/ForkJoinPool$ForkJoinWorkerThreadFactory;Ljava/lang/Thread$UncaughtExceptionHandler;Z)V false 2 NULLABLE
+MethodParameter java.util.concurrent.PriorityBlockingQueue <init> (ILjava/util/Comparator;)V false 1 NULLABLE
+Default PARAMETER java.util.concurrent.ConcurrentLinkedDeque$Node UNKNOWN_NULLNESS
+MethodParameter java.util.concurrent.ConcurrentMap remove (Ljava/lang/Object;Ljava/lang/Object;)Z false 1 NULLABLE
+MethodParameter java.util.concurrent.FutureTask <init> (Ljava/lang/Runnable;Ljava/lang/Object;)V false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.Executors callable (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Callable; true 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ThreadPoolExecutor addWorker (Ljava/lang/Runnable;Z)Z false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ConcurrentHashMap$Segment remove (Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object; false 2 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.CyclicBarrier <init> (ILjava/lang/Runnable;)V false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.BrokenBarrierException <init> (Ljava/lang/String;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.CancellationException <init> (Ljava/lang/String;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.CompletableFuture complete (Ljava/lang/Object;)Z false 0 NULLABLE
+MethodParameter java.util.concurrent.CompletableFuture completedFuture (Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture; true 0 NULLABLE
+MethodParameter java.util.concurrent.CompletableFuture completedStage (Ljava/lang/Object;)Ljava/util/concurrent/CompletionStage; true 0 NULLABLE
+MethodParameter java.util.concurrent.CompletableFuture completeOnTimeout (Ljava/lang/Object;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/CompletableFuture; false 0 NULLABLE
+MethodParameter java.util.concurrent.CompletableFuture getNow (Ljava/lang/Object;)Ljava/lang/Object; false 0 NULLABLE
+MethodParameter java.util.concurrent.CompletableFuture obtrudeValue (Ljava/lang/Object;)V false 0 NULLABLE
+MethodParameter java.util.concurrent.ExecutionException <init> (Ljava/lang/String;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ExecutionException <init> (Ljava/lang/String;Ljava/lang/Throwable;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ExecutionException <init> (Ljava/lang/String;Ljava/lang/Throwable;)V false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ExecutionException <init> (Ljava/lang/Throwable;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.RejectedExecutionException <init> (Ljava/lang/String;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.RejectedExecutionException <init> (Ljava/lang/String;Ljava/lang/Throwable;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.RejectedExecutionException <init> (Ljava/lang/String;Ljava/lang/Throwable;)V false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.RejectedExecutionException <init> (Ljava/lang/Throwable;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.TimeoutException <init> (Ljava/lang/String;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.Executors$RunnableAdapter <init> (Ljava/lang/Runnable;Ljava/lang/Object;)V false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ConcurrentSkipListMap <init> (Ljava/util/Comparator;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ConcurrentSkipListMap doRemove (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinPool casBarrierStack (Ljava/util/concurrent/ForkJoinPool$WaitQueueNode;Ljava/util/concurrent/ForkJoinPool$WaitQueueNode;)Z false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinPool casBarrierStack (Ljava/util/concurrent/ForkJoinPool$WaitQueueNode;Ljava/util/concurrent/ForkJoinPool$WaitQueueNode;)Z false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinPool casSpareStack (Ljava/util/concurrent/ForkJoinPool$WaitQueueNode;Ljava/util/concurrent/ForkJoinPool$WaitQueueNode;)Z false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinTask adapt (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/ForkJoinTask; true 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinTask awaitDone (Ljava/util/concurrent/ForkJoinWorkerThread;J)I false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinTask awaitDone (Ljava/util/concurrent/ForkJoinWorkerThread;Z)I false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinTask$AdaptedRunnable <init> (Ljava/lang/Runnable;Ljava/lang/Object;)V false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinWorkerThread onTermination (Ljava/lang/Throwable;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ForkJoinWorkerThread setSlot ([Ljava/util/concurrent/ForkJoinTask;ILjava/util/concurrent/ForkJoinTask;)V true 2 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.LinkedTransferQueue casCleanMe (Ljava/util/concurrent/LinkedTransferQueue$Node;Ljava/util/concurrent/LinkedTransferQueue$Node;)Z false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.LinkedTransferQueue casCleanMe (Ljava/util/concurrent/LinkedTransferQueue$Node;Ljava/util/concurrent/LinkedTransferQueue$Node;)Z false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.LinkedTransferQueue casHead (Ljava/util/concurrent/LinkedTransferQueue$Node;Ljava/util/concurrent/LinkedTransferQueue$Node;)Z false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.LinkedTransferQueue xfer (Ljava/lang/Object;ZIJ)Ljava/lang/Object; false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.LinkedTransferQueue$Itr advance (Ljava/util/concurrent/LinkedTransferQueue$Node;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.LinkedTransferQueue$Node casItem (Ljava/lang/Object;Ljava/lang/Object;)Z false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.LinkedTransferQueue$Node casNext (Ljava/util/concurrent/LinkedTransferQueue$Node;Ljava/util/concurrent/LinkedTransferQueue$Node;)Z false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.Phaser <init> (Ljava/util/concurrent/Phaser;)V false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.Phaser <init> (Ljava/util/concurrent/Phaser;I)V false 0 CHECK_FOR_NULL
+Method java.util.concurrent.locks.ReadWriteLock readLock ()Ljava/util/concurrent/locks/Lock; false NONNULL
+Method java.util.concurrent.locks.ReadWriteLock writeLock ()Ljava/util/concurrent/locks/Lock; false NONNULL
+Method java.util.concurrent.locks.ReentrantReadWriteLock readLock ()Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock; false NONNULL
+Method java.util.concurrent.locks.ReentrantReadWriteLock writeLock ()Ljava/util/concurrent/locks/ReentrantReadWriteLock$WriteLock; false NONNULL
+MethodParameter java.util.concurrent.ExecutorService submit (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.AbstractExecutorService submit (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ExecutorCompletionService submit (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.AbstractExecutorServiceNullnessAnnotationDatabase newTaskFor (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future; false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ExecutorCompletionService newTaskFor (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/RunnableFuture; false 1 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ThreadPoolExecutor addIfUnderCorePoolSize (Ljava/lang/Runnable;)Z false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ThreadPoolExecutor addThread (Ljava/lang/Runnable;)Ljava/lang/Thread; false 0 CHECK_FOR_NULL
+MethodParameter java.util.concurrent.ThreadPoolExecutor afterExecute (Ljava/lang/Runnable;Ljava/lang/Throwable;)V false 1 CHECK_FOR_NULL
+MethodParameter java.util.EnumMap get (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.EnumMap containsKey (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.EnumMap put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.EnumMap remove (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.SortedMap get (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.SortedMap containsKey (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.SortedMap put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.SortedMap remove (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.SortedSet add (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.SortedSet remove (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.SortedSet contains (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.Hashtable get (Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.Hashtable containsKey (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.Hashtable containsValue (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.Hashtable contains (Ljava/lang/Object;)Z false 0 NONNULL
+MethodParameter java.util.Hashtable put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 0 NONNULL
+MethodParameter java.util.Hashtable put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 1 NONNULL
+MethodParameter javax.swing.UIDefaults put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; false 1 CHECK_FOR_NULL
+MethodParameter java.util.Properties getProperty (Ljava/lang/String;)Ljava/lang/String; false 0 NONNULL
+MethodParameter java.util.Properties setProperty (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; false 1 NONNULL
+MethodParameter java.util.Properties setProperty (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; false 0 NONNULL
+MethodParameter org.w3c.dom.Element setAttribute (Ljava/lang/String;Ljava/lang/String;)V false 0 NONNULL
+MethodParameter java.text.DateFormat parse (Ljava/lang/String;Ljava/text/ParsePosition;)Ljava/util/Date; false 0 NONNULL
+MethodParameter java.text.DateFormat parse (Ljava/lang/String;)Ljava/util/Date; false 0 NONNULL
+Method java.io.BufferedReader readLine ()Ljava/lang/String; false CHECK_FOR_NULL
+MethodParameter com.google.common.base.Preconditions checkNotNull (Ljava/lang/Object;)Ljava/lang/Object; true 0 NONNULL
+MethodParameter com.google.common.base.Preconditions checkNotNull (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; true 0 NONNULL
+MethodParameter com.google.common.base.Preconditions checkNotNull (Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object; true 0 NONNULL
+Method com.google.common.base.Preconditions checkNotNull (Ljava/lang/Object;)Ljava/lang/Object; true NONNULL
+Method com.google.common.base.Preconditions checkNotNull (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; true NONNULL
+Method com.google.common.base.Preconditions checkNotNull (Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object; true NONNULL
+MethodParameter java.util.Objects requireNonNull (Ljava/lang/Object;)Ljava/lang/Object; true 0 NONNULL
+MethodParameter java.util.Objects requireNonNull (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object; true 0 NONNULL
+Method java.util.Objects requireNonNull (Ljava/lang/Object;)Ljava/lang/Object; true NONNULL
+Method java.util.Objects requireNonNull (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object; true NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkNotNull (Ljava/lang/Object;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkNotNull (Ljava/lang/Object;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkExpressionValueIsNotNull (Ljava/lang/Object;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkReturnedValueIsNotNull (Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkReturnedValueIsNotNull (Ljava/lang/Object;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkFieldIsNotNull (Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkFieldIsNotNull (Ljava/lang/Object;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkParameterIsNotNull (Ljava/lang/Object;Ljava/lang/String;)V true 0 NONNULL
+MethodParameter kotlin.jvm.internal.Intrinsics checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V true 0 NONNULL
+Method org.w3c.dom.Element getAttribute (Ljava/lang/String;)Ljava/lang/String; false NONNULL
+Method org.w3c.dom.Element getAttributeNS (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; false NONNULL
+Method org.w3c.dom.Element getElementsByTagName (Ljava/lang/String;)Lorg/w3c/dom/NodeList; false NONNULL
+Method org.w3c.dom.Element getElementsByTagNameNS (Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/NodeList; false NONNULL
+Method org.eclipse.core.runtime.IAdapterFactory getAdapter (Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object; false CHECK_FOR_NULL
+Method org.eclipse.core.runtime.IAdapterManager getAdapter (Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object; false CHECK_FOR_NULL
+Method org.eclipse.core.runtime.IAdapterManager getAdapter (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object; false CHECK_FOR_NULL
+Method org.eclipse.core.runtime.IAdapterManager loadAdapter (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object; false CHECK_FOR_NULL
+Method org.eclipse.core.runtime.FileLocator find (Ljava/net/URL;)Ljava/net/URL; false CHECK_FOR_NULL
+Method org.eclipse.core.runtime.FileLocator find (Lorg/osgi/framework/Bundle;Lorg/eclipse/core/runtime/IPath;Ljava/util/Map;)Ljava/net/URL; false CHECK_FOR_NULL
+Method org.osgi.framework.Bundle getEntry (Ljava/lang/String;)Ljava/net/URL; false CHECK_FOR_NULL
+Method org.osgi.framework.Bundle getEntryPaths (Ljava/lang/String;)Ljava/util/Enumeration; false CHECK_FOR_NULL
+Method org.osgi.framework.Bundle getResource (Ljava/lang/String;)Ljava/net/URL; false CHECK_FOR_NULL
+Method org.osgi.framework.Bundle getResources (Ljava/lang/String;)Ljava/util/Enumeration; false CHECK_FOR_NULL
+Method org.osgi.framework.Bundle getServicesInUse ()[Lorg/osgi/framework/ServiceReference; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IContainer getDefaultCharset (Z)Ljava/lang/String; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IFile getCharset (Z)Ljava/lang/String; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IFile getContentDescription ()Lorg/eclipse/core/runtime/content/IContentDescription; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IProject getNature (Ljava/lang/String;)Lorg/eclipse/core/resources/IProjectNature; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IWorkspaceRoot getContainerForLocation (Lorg/eclipse/core/runtime/IPath;)Lorg/eclipse/core/resources/IContainer; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IWorkspaceRoot getFileForLocation (Lorg/eclipse/core/runtime/IPath;)Lorg/eclipse/core/resources/IFile; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IWorkspaceRoot getParent ()Lorg/eclipse/core/resources/IContainer; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IResource findMarker (J)Lorg/eclipse/core/resources/IMarker; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IResource getFileExtension ()Ljava/lang/String; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IResource getPersistentProperty (Lorg/eclipse/core/runtime/QualifiedName;)Ljava/lang/String; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IResource getSessionProperty (Lorg/eclipse/core/runtime/QualifiedName;)Ljava/lang/Object; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IResourceDelta findMember (Lorg/eclipse/core/runtime/IPath;)Lorg/eclipse/core/resources/IResourceDelta; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IResourceDelta getMovedFromPath ()Lorg/eclipse/core/runtime/IPath; false CHECK_FOR_NULL
+Method org.eclipse.core.resources.IResourceDelta getMovedToPath ()Lorg/eclipse/core/runtime/IPath; false CHECK_FOR_NULL
+Method org.eclipse.team.core.RepositoryProvider getProvider (Lorg/eclipse/core/resources/IProject;)Lorg/eclipse/team/core/RepositoryProvider; false CHECK_FOR_NULL
+Method org.eclipse.team.core.RepositoryProvider getProvider (Lorg/eclipse/core/resources/IProject;Ljava/lang/String;)Lorg/eclipse/team/core/RepositoryProvider; false CHECK_FOR_NULL
+Method org.eclipse.swt.widgets.Display getCurrent ()Lorg/eclipse/swt/widgets/Display; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ITreeContentProvider getParent (Ljava/lang/Object;)Ljava/lang/Object; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ILazyTreeContentProvider getParent (Ljava/lang/Object;)Ljava/lang/Object; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ILabelProvider getImage (Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Image; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.IFontProvider getFont (Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Font; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.IColorProvider getForeground (Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Color; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.IColorProvider getBackground (Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Color; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.IColorDecorator decorateForeground (Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Color; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.IColorDecorator decorateBackground (Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Color; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.IFontDecorator decorateFont (Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Font; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ILabelDecorator decorateImage (Lorg/eclipse/swt/graphics/Image;Ljava/lang/Object;)Lorg/eclipse/swt/graphics/Image; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ILabelDecorator decorateText (Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ITableColorProvider getForeground (Ljava/lang/Object;I)Lorg/eclipse/swt/graphics/Color; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ITableColorProvider getBackground (Ljava/lang/Object;I)Lorg/eclipse/swt/graphics/Color; false CHECK_FOR_NULL
+Method org.eclipse.jface.viewers.ITableLabelProvider getColumnImage (Ljava/lang/Object;I)Lorg/eclipse/swt/graphics/Image; false CHECK_FOR_NULL
+Method org.eclipse.ui.IWorkbenchPage findView (Ljava/lang/String;)Lorg/eclipse/ui/IViewPart; false CHECK_FOR_NULL
+Method org.eclipse.ui.IWorkbenchPage findEditor (Lorg/eclipse/ui/IEditorInput;)Lorg/eclipse/ui/IEditorPart; false CHECK_FOR_NULL
+Method org.eclipse.ui.IWorkbenchPage findViewReference (Ljava/lang/String;)Lorg/eclipse/ui/IViewReference; false CHECK_FOR_NULL
+Method org.eclipse.ui.IWorkbenchPage findViewReference (Ljava/lang/String;Ljava/lang/String;)Lorg/eclipse/ui/IViewReference; false CHECK_FOR_NULL

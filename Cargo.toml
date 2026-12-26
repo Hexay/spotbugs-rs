@@ -1,0 +1,39 @@
+[package]
+name = "spotbugs-rs"
+version = "0.1.0"
+edition = "2021"
+license = "LGPL-2.1-or-later"
+description = "Unofficial Rust port of SpotBugs 4.10.5 with the same output"
+repository = "https://github.com/Hexay/spotbugs-rs"
+publish = false
+
+[[bin]]
+name = "spotbugs"
+path = "src/main.rs"
+
+[lib]
+name = "spotbugs"
+path = "src/lib.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+cpu-time = "1"
+fancy-regex = "0.14"
+# The zlib in C, because the JDK uses it as well and others compress to different bytes.
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+chrono-tz = { version = "0.10", default-features = false }
+iana-time-zone = "0.1"
+# Not used directly: makes flate2 bring its own zlib instead of taking that of the system.
+libz-sys = { version = "1", default-features = false, features = ["static"] }
+md-5 = "0.10"
+memmap2 = "0.9"
+memory-stats = "1"
+mimalloc = { version = "0.1", default-features = false }
+roxmltree = "0.21"
+rustc-hash = "2"
+sha1 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+debug = 1
+lto = "thin"

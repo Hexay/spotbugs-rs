@@ -1,0 +1,13 @@
+sourceInfo version 1.0
+com.google.gson.stream.JsonReader,1001,1999
+com.google.gson.stream.JsonReader,doPeek()I,1100,1200
+com.google.gson.stream.JsonReader,init^(Ljava/io/Reader;)V,1050,1060
+com.google.gson.stream.JsonReader,buffer,1010,1010
+com.google.gson.stream.JsonReader,peeked,1012,1013
+com.google.gson.reflect.TypeToken,init^()V,2050,2060,ignored
+com.google.gson.reflect.TypeToken,rawType,2010,2011
+com.google.gson.internal.LinkedTreeMap,,3001,3999
+com.google.gson.internal.NonNullElementWrapperList,delegate,4010,4010
+java.lang.String,5001,5999
+java.lang.Object,equals(Ljava/lang/Object;)Z,6001,6009
+java.sql.Missing,7001,7009

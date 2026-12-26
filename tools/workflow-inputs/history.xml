@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.8.0" sequence="3" timestamp="1500000000000" analysisTimestamp="1500000001000" release="r3">
+  <Project projectName="with history">
+    <Jar>lib/a.jar</Jar>
+    <Jar>C:\abs\b.jar</Jar>
+    <AuxClasspathEntry>../aux.jar</AuxClasspathEntry>
+    <SrcDir>src</SrcDir>
+    <SrcDir>src2</SrcDir>
+    <SuppressionFilter>
+      <Match><Class name="p.q.Hidden"/></Match>
+      <Match disabled="true"><Bug pattern="NP_ALWAYS_NULL"/></Match>
+      <Match><FirstVersion value="2" relOp="GEQ"/><Bug code="UwF"/></Match>
+    </SuppressionFilter>
+    <Plugin id="edu.umd.cs.findbugs.plugins.core" enabled="true"/>
+    <Plugin id="some.other" enabled="false"/>
+  </Project>
+  <BugInstance type="NP_ALWAYS_NULL" priority="1" abbrev="NP" category="CORRECTNESS" first="1" instanceHash="wrong" introducedByChange="true">
+    <Class classname="p.q.A" role="CLASS_DEFAULT"><SourceLine classname="p.q.A" start="1" end="90" sourcefile="A.java" sourcepath="p/q/A.java"/></Class>
+    <Method classname="p.q.A" name="run" signature="(Ljava/lang/String;I)V" isStatic="false"><SourceLine classname="p.q.A" start="10" end="20" startBytecode="0" endBytecode="50" sourcefile="A.java"/></Method>
+    <LocalVariable name="x" register="1" pc="7" role="LOCAL_VARIABLE_VALUE_OF"/>
+    <SourceLine classname="p.q.A" start="12" end="12" startBytecode="7" endBytecode="7" sourcefile="A.java"/>
+    <Property name="edu.umd.SOME" value="a &amp;lt; b"/>
+    <Property name="another" value="1"/>
+    <UserAnnotation designation="I_WILL_FIX">text</UserAnnotation>
+  </BugInstance>
+  <BugInstance type="NP_ALWAYS_NULL" priority="1" abbrev="NP" category="CORRECTNESS" last="1" removedByChange="true">
+    <Class classname="p.q.A"/>
+    <Method classname="p.q.A" name="run" signature="(Ljava/lang/String;I)V" isStatic="false"/>
+    <SourceLine classname="p.q.A" start="11" end="11" startBytecode="7" endBytecode="7" sourcefile="A.java"/>
+  </BugInstance>
+  <BugInstance type="NP_ALWAYS_NULL" priority="2" abbrev="NP" category="CORRECTNESS" last="2">
+    <Class classname="p.q.Gone"/>
+    <Method classname="p.q.Gone" name="&lt;init&gt;" signature="()V" isStatic="false"/>
+  </BugInstance>
+  <BugInstance type="UWF_UNWRITTEN_FIELD" priority="3" abbrev="UwF" category="CORRECTNESS" first="2">
+    <Class classname="p.q.B" classAnnotationNames="a.X,b.Y"/>
+    <Field classname="p.q.B" name="f" signature="[Ljava/util/List;" sourceSignature="[Ljava/util/List&lt;Ljava/lang/String;&gt;;" isStatic="true" role="FIELD_DEFAULT"/>
+    <Int value="5"/>
+    <String value="a&amp;amp;b" role="STRING_CONSTANT"/>
+    <Type descriptor="Ljava/util/Map;" role="TYPE_FOUND" typeParameters="&lt;K:V:&gt;"/>
+  </BugInstance>
+  <BugInstance type="SOME_UNKNOWN_PATTERN" priority="2" abbrev="SOME" category="STYLE" first="3">
+    <Class classname="p.q.B"/>
+    <Class classname="p.q.Other" role="SOME_ROLE"/>
+    <LocalVariable name="?" register="2" pc="0"/>
+  </BugInstance>
+  <BugInstance type="DM_EXIT" priority="4" abbrev="Dm" category="BAD_PRACTICE" first="1" last="1">
+    <Class classname="Top"/>
+    <Method classname="Top" name="main" signature="([Ljava/lang/String;)V" isStatic="true"/>
+    <SourceLine classname="Top" start="3" end="4" sourcefile="Top.java"/>
+  </BugInstance>
+  <BugInstance type="DM_EXIT" priority="2" abbrev="Dm" category="BAD_PRACTICE">
+    <Class classname="p.q.Hidden"/>
+    <Method classname="p.q.Hidden" name="stop" signature="()V" isStatic="false"/>
+    <SourceLine classname="p.q.Hidden" synthetic="true"/>
+  </BugInstance>
+  <Errors errors="3" missingClasses="2">
+    <Error>
+      <ErrorMessage>first &lt;error&gt;</ErrorMessage>
+      <Exception>java.lang.IllegalStateException: oops</Exception>
+      <StackTrace>a.B.c(B.java:1)</StackTrace>
+      <StackTrace>a.B.d(B.java:2)</StackTrace>
+    </Error>
+    <Error>
+      <ErrorMessage>second error</ErrorMessage>
+    </Error>
+    <AnalysisError>third error</AnalysisError>
+    <MissingClass>z.Missing</MissingClass>
+    <MissingClass>a.Missing</MissingClass>
+  </Errors>
+  <FindBugsSummary timestamp="Fri, 14 Jul 2017 03:40:00 +0100" total_classes="12" referenced_classes="40" total_bugs="4" total_size="600" num_packages="2" java_version="1.8.0" vm_version="25.0">
+    <PackageStats package="" total_bugs="0" total_types="1" total_size="20">
+      <ClassStats class="Top" sourceFile="Top.java" interface="false" size="20" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="p.q" total_bugs="4" total_types="4" total_size="580">
+      <ClassStats class="p.q.A" sourceFile="A.java" interface="false" size="200" bugs="1"/>
+      <ClassStats class="p.q.B" sourceFile="B.java" interface="false" size="180" bugs="2"/>
+      <ClassStats class="p.q.Hidden" sourceFile="Hidden.java" interface="false" size="150" bugs="1"/>
+      <ClassStats class="p.q.Shape" interface="true" size="50" bugs="0"/>
+    </PackageStats>
+  </FindBugsSummary>
+  <ClassFeatures>
+    <ClassFeatureSet class="p.q.A">
+      <Feature value="Class:A"/>
+      <Feature value="Method:run:(LString;I)"/>
+      <Feature value="CodeLength:run:(LString;I):50"/>
+      <Feature value="Field:x:I"/>
+    </ClassFeatureSet>
+  </ClassFeatures>
+  <History>
+    <AppVersion sequence="0" timestamp="1400000000000" release="r0" codeSize="400" numClasses="8"/>
+    <AppVersion sequence="1" timestamp="1430000000000" release="r1" codeSize="450" numClasses="9"/>
+    <AppVersion sequence="2" timestamp="1460000000000" release="r2" codeSize="500" numClasses="10"/>
+  </History>
+</BugCollection>

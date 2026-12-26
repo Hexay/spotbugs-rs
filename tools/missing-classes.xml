@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- log4j configuration for tools/missing-classes.sh: shows who reports a missing class. -->
+<Configuration status="off">
+  <Appenders>
+    <Console name="err" target="SYSTEM_ERR">
+      <PatternLayout pattern="@@ %m%n%ex{40}"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Logger name="edu.umd.cs.findbugs.AbstractBugReporter" level="debug" additivity="false">
+      <AppenderRef ref="err"/>
+    </Logger>
+    <Root level="off"/>
+  </Loggers>
+</Configuration>

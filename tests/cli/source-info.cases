@@ -1,0 +1,7 @@
+# The option -sourceInfo, see tools/parity-cases.sh
+lines: -textui -low -sourceInfo FILES/source-info.txt LIB/gson-2.14.0.jar
+lines-xml: -textui -low -xml:withMessages -sourceInfo FILES/source-info.txt LIB/gson-2.14.0.jar
+lines-testcases-xml: -textui -low -xml:withMessages -sourceInfo FILES/source-info.txt TESTCASES/testcases.jar
+wrong-version: -textui -low -sourceInfo FILES/source-info-version.txt LIB/gson-2.14.0.jar
+short-line: -textui -low -sourceInfo FILES/source-info-short.txt LIB/gson-2.14.0.jar
+no-number: -textui -low -xml -sourceInfo FILES/source-info-number.txt LIB/gson-2.14.0.jar

@@ -1,0 +1,145 @@
+name: Release
+
+# A tag such as v0.1.0 publishes; a manual run only builds everything.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_PROFILE_RELEASE_DEBUG: 0
+  CARGO_PROFILE_RELEASE_STRIP: symbols
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-musl }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl }
+          - { os: macos-15-intel, target: x86_64-apple-darwin }
+          - { os: macos-15, target: aarch64-apple-darwin }
+          - { os: windows-2025, target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare the tag with Cargo.toml
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }} && rustup default stable
+      - if: contains(matrix.target, 'musl')
+        run: sudo apt-get update -q && sudo apt-get install -yq musl-tools
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Pack
+        run: |
+          name="spotbugs-rs-${{ matrix.target }}"
+          mkdir -p "$name" dist
+          cp LICENSE NOTICE.md README.md "$name"
+          case "$name" in
+            *windows*) cp "target/${{ matrix.target }}/release/spotbugs.exe" "$name" && 7z a "dist/$name.zip" "$name" ;;
+            *) cp "target/${{ matrix.target }}/release/spotbugs" "$name" && tar -czf "dist/$name.tar.gz" "$name" ;;
+          esac
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  assemble:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: "11"
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - run: bash tools/fetch-oracle.sh --no-testcases
+      - name: Build the jar with all executables
+        run: |
+          mkdir unpacked docker
+          for archive in dist/*.tar.gz; do tar -xzf "$archive" -C unpacked; done
+          unzip -q dist/*.zip -d unpacked
+          at() { echo "unpacked/spotbugs-rs-$1/spotbugs"; }
+          bash tools/build-jar.sh \
+            "linux-amd64=$(at x86_64-unknown-linux-musl)" "linux-aarch64=$(at aarch64-unknown-linux-musl)" \
+            "mac os x-x86_64=$(at x86_64-apple-darwin)" "mac os x-aarch64=$(at aarch64-apple-darwin)" \
+            "windows-amd64=$(at x86_64-pc-windows-msvc).exe"
+          cp target/jar/spotbugs.jar dist/
+          cp "$(at x86_64-unknown-linux-musl)" docker/spotbugs-amd64
+          cp "$(at aarch64-unknown-linux-musl)" docker/spotbugs-arm64
+      - name: Compare the jar with SpotBugs
+        run: bash tools/parity-jar.sh
+      - run: cd dist && sha256sum * >SHA256SUMS && cat SHA256SUMS && ls -l
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            dist
+            docker
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: assemble
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+      - name: GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "$GITHUB_REF_NAME" dist/*
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - run: chmod 755 docker/*
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/hexay/spotbugs-rs:latest
+            ghcr.io/hexay/spotbugs-rs:${{ github.ref_name }}
+          labels: org.opencontainers.image.source=https://github.com/Hexay/spotbugs-rs
+      - name: Homebrew formula, Scoop manifest and Maven repository
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          version="${GITHUB_REF_NAME#v}"
+          python3 tools/release/packages.py "$version" dist/SHA256SUMS
+          git add Formula bucket
+          git commit -m "Packages of $GITHUB_REF_NAME"
+          git push origin master
+
+          curl -fsSLo original.pom https://repo1.maven.org/maven2/com/github/spotbugs/spotbugs/4.10.5/spotbugs-4.10.5.pom
+          git fetch origin gh-pages && git worktree add pages gh-pages ||
+            git worktree add --orphan -b gh-pages pages
+          python3 tools/release/maven-repository.py pages/maven "4.10.5-rs.$version" dist/spotbugs.jar original.pom
+          touch pages/.nojekyll
+          git -C pages add -A
+          git -C pages commit -m "$GITHUB_REF_NAME"
+          git -C pages push origin gh-pages

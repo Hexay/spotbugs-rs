@@ -1,0 +1,13 @@
+# The options -train and -useTraining, see tools/parity-cases.sh. FILES/training holds what the
+# original wrote for `train-gson`.
+train-gson: -textui -low -train:@OUT@ LIB/gson-2.14.0.jar
+train-testcases: -textui -low -train:@OUT@ TESTCASES/testcases.jar
+train-effort-min: -textui -low -effort:min -train:@OUT@ LIB/gson-2.14.0.jar
+train-xml: -textui -low -xml:withMessages -train:@OUT@ LIB/slf4j-api-2.0.20.jar
+train-missing-directory: -textui -low -train:nothing LIB/slf4j-api-2.0.20.jar
+use-gson: -textui -low -useTraining:FILES/training LIB/gson-2.14.0.jar
+use-gson-xml: -textui -low -xml:withMessages -useTraining:FILES/training LIB/gson-2.14.0.jar
+use-other: -textui -low -useTraining:FILES/training LIB/slf4j-api-2.0.20.jar
+use-empty: -textui -low -useTraining:FILES/classes LIB/gson-2.14.0.jar
+use-missing-directory: -textui -low -useTraining:nothing LIB/slf4j-api-2.0.20.jar
+train-and-use: -textui -low -train:@OUT@ -useTraining:FILES/training LIB/gson-2.14.0.jar

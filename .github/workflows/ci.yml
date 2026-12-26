@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_RELEASE_DEBUG: 0
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux x86-64, os: ubuntu-24.04 }
+          - { name: Linux ARM, os: ubuntu-24.04-arm }
+          - { name: macOS ARM, os: macos-15 }
+          - { name: Windows, os: windows-2025 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: "11"
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      # The scripts are written for GNU tools and a current bash.
+      - if: runner.os == 'macOS'
+        run: |
+          brew install --quiet bash coreutils gnu-sed findutils
+          for tool in coreutils gnu-sed findutils; do
+            echo "$(brew --prefix)/opt/$tool/libexec/gnubin" >>"$GITHUB_PATH"
+          done
+      # What Java prints does not change, and takes most of the time.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            oracle
+            upstream
+          key: oracle-4.10.5-${{ matrix.os }}-${{ hashFiles('tests/cli/**', 'tools/parity*.*', 'tools/mask.sh') }}
+          restore-keys: oracle-4.10.5-${{ matrix.os }}-
+      - run: bash tools/fetch-oracle.sh
+      - run: cargo build --release
+      - run: cargo test --release
+      - name: Compare with SpotBugs
+        run: bash tools/parity-ci.sh
+      - name: Compare the drop-in jar with SpotBugs
+        if: always()
+        run: bash tools/build-jar.sh && bash tools/parity-jar.sh
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: parity-${{ matrix.os }}
+          path: target/parity-ci/*.log

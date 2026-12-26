@@ -1,0 +1,2 @@
+tests/cli/files/nothing.jar
+C:/nothing/at/all.jar

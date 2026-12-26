@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.10.5" sequence="2" timestamp="1500000000000" analysisTimestamp="1500000001000" release="">
+  <Project>
+    <SrcDir>src</SrcDir>
+  </Project>
+  <BugInstance type="DM_EXIT" priority="2" abbrev="Dm" category="BAD_PRACTICE" last="0">
+    <Class classname="p.q.Gone"/>
+    <Method classname="p.q.Gone" name="stop" signature="()V" isStatic="false"/>
+  </BugInstance>
+  <FindBugsSummary timestamp="Fri, 14 Jul 2017 03:40:00 +0100" total_classes="12" referenced_classes="40" total_bugs="0" total_size="600" num_packages="2">
+    <PackageStats package="p.q" total_bugs="0" total_types="4" total_size="580"/>
+  </FindBugsSummary>
+</BugCollection>

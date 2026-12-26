@@ -1,0 +1,74 @@
+# The command line itself, see tools/parity-cases.sh
+help: -textui -help
+help-first: -help
+help-short: -textui -low -h
+help-after-file: -textui LIB/slf4j-api-2.0.20.jar -help
+version: -version
+version-textui: -textui -version
+version-after-option: -textui -low -version
+print-configuration: -textui -printConfiguration
+show-plugins: -textui -showPlugins
+show-plugins-after-output: -textui -xml=@OUT@/a.xml -showPlugins
+no-arguments-but-textui: -textui
+no-files: -textui -low -visitors VISITORS
+no-files-xml: -textui -xml=@OUT@/a.xml
+no-files-exitcode: -textui -exitcode
+unknown-option: -textui -bogus LIB/slf4j-api-2.0.20.jar
+unknown-option-part: -textui -bogus:part=x LIB/slf4j-api-2.0.20.jar
+missing-argument: -textui -low -visitors
+extra-part-ignored: -textui -low:foo -visitors URLProblems LIB/slf4j-api-2.0.20.jar
+unknown-detector: -textui -visitors FindFloatMath,Nothing LIB/slf4j-api-2.0.20.jar
+unknown-detector-omit: -textui -omitVisitors Nothing LIB/slf4j-api-2.0.20.jar
+unknown-detector-choose: -textui -chooseVisitors +Nothing LIB/slf4j-api-2.0.20.jar
+bad-detector-choice: -textui -chooseVisitors FindFloatMath LIB/slf4j-api-2.0.20.jar
+unknown-plugin: -textui -choosePlugins +nothing LIB/slf4j-api-2.0.20.jar
+core-plugin: -textui -low -visitors VISITORS -choosePlugins +edu.umd.cs.findbugs.plugins.core LIB/gson-2.14.0.jar
+bad-plugin-choice: -textui -choosePlugins nothing LIB/slf4j-api-2.0.20.jar
+missing-plugin-file: -textui -low -visitors VISITORS -pluginList nothing.jar LIB/gson-2.14.0.jar
+bad-effort: -textui -effort:huge LIB/slf4j-api-2.0.20.jar
+no-effort: -textui -effort LIB/slf4j-api-2.0.20.jar
+bad-rank: -textui -maxRank ten LIB/slf4j-api-2.0.20.jar
+just-list-options: -textui -low -xml:withMessages -maxRank 3 -justListOptions LIB/slf4j-api-2.0.20.jar
+option-file: -textui @options.txt LIB/slf4j-api-2.0.20.jar
+option-file-ported: -textui -low -visitors VISITORS @options.txt LIB/gson-2.14.0.jar
+broken-class-file: -textui -low -visitors VISITORS @ROOT@/tests/cli/broken/Broken.class
+broken-class-file-exitcode: -textui -low -xml -exitcode -visitors VISITORS LIB/slf4j-api-2.0.20.jar @ROOT@/tests/cli/broken/Broken.class
+visitors-spaces: -textui -low -visitors %20FindFloatMath%20,,StringConcatenation LIB/gson-2.14.0.jar
+choose-visitors: -textui -low -visitors FindFloatMath,URLProblems -chooseVisitors +StringConcatenation,-FindFloatMath LIB/gson-2.14.0.jar
+omit-visitors: -textui -low -visitors VISITORS -omitVisitors StringConcatenation LIB/gson-2.14.0.jar
+max-rank: -textui -low -maxRank 14 -xml -visitors FindBugsSummaryStats,VISITORS TESTCASES/testcases.jar
+max-rank-zero: -textui -low -maxRank 0 -xml -visitors FindBugsSummaryStats,FindFloatMath LIB/gson-2.14.0.jar
+bug-categories: -textui -low -bugCategories STYLE,CORRECTNESS -visitors VISITORS TESTCASES/testcases.jar
+bug-categories-unknown: -textui -low -bugCategories NOTHING -exitcode -visitors VISITORS LIB/gson-2.14.0.jar
+only-class: -textui -low -xml -onlyAnalyze com.google.gson.Gson -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+only-package: -textui -low -xml -onlyAnalyze com.google.gson.internal.* -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+only-prefix: -textui -low -xml -onlyAnalyze com.google.gson.internal.- -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+only-excluding: -textui -low -xml -onlyAnalyze !com.google.gson.internal.-,com.google.- -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+adjust-raise: -textui -low -xml -adjustPriority FindFloatMath=raise,SBSC_USE_STRINGBUFFER_CONCATENATION=lower -visitors VISITORS TESTCASES/testcases.jar
+adjust-number: -textui -low -adjustPriority FindFloatMath=+1,StringConcatenation=-1,edu.umd.cs.findbugs.detect.URLProblems=1 -visitors VISITORS TESTCASES/testcases.jar
+adjust-suppress: -textui -low -adjustPriority StringConcatenation=suppress,FE_FLOATING_POINT_EQUALITY=suppress -visitors VISITORS TESTCASES/testcases.jar
+adjust-unknown: -textui -low -adjustPriority Nothing=raise -visitors VISITORS LIB/gson-2.14.0.jar
+adjust-malformed: -textui -low -adjustPriority FindFloatMath -visitors VISITORS LIB/gson-2.14.0.jar
+adjust-bad-value: -textui -low -adjustPriority FindFloatMath=higher -visitors VISITORS LIB/gson-2.14.0.jar
+adjust-several-reporters: -textui -low -xml=@OUT@/a.xml -emacs -adjustPriority FindFloatMath=raise -visitors VISITORS LIB/gson-2.14.0.jar
+exitcode-none: -textui -low -exitcode -visitors BadAppletConstructor LIB/slf4j-api-2.0.20.jar
+exitcode-bugs: -textui -low -exitcode -visitors VISITORS LIB/gson-2.14.0.jar
+exitcode-bugs-below-threshold: -textui -high -exitcode -visitors StringConcatenation,FindFloatMath LIB/gson-2.14.0.jar
+exitcode-missing: -textui -low -exitcode -visitors VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+exitcode-nothing: -textui -low -exitcode -visitors VISITORS LIB/none.jar
+progress: -textui -low -progress -visitors VISITORS LIB/slf4j-api-2.0.20.jar
+progress-gson: -textui -low -progress -xml=@OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+progress-first-pass: -textui -low -progress -visitors FindBugsSummaryStats,VISITORS,FindOverridableMethodCall,FindUnsyncGet,FindNakedNotify LIB/slf4j-api-2.0.20.jar
+dont-combine: -textui -low -dontCombineWarnings -visitors VISITORS TESTCASES/testcases.jar
+effort-min: -textui -low -effort:min -visitors VISITORS TESTCASES/testcases.jar
+effort-max: -textui -low -effort:max -visitors VISITORS TESTCASES/testcases.jar
+work-hard: -textui -low -workHard -conserveSpace -visitors VISITORS LIB/gson-2.14.0.jar
+adjust-experimental: -textui -low -xml -adjustExperimental -visitors VISITORS TESTCASES/testcases.jar
+home: -textui -low -home nowhere -visitors VISITORS LIB/gson-2.14.0.jar
+bug-reporters: -textui -low -bugReporters foo,-bar,+baz -visitors VISITORS LIB/gson-2.14.0.jar
+no-class-ok: -textui -noClassOk -xml -visitors VISITORS LIB/none.jar
+no-class-ok-html: -textui -noClassOk -html -visitors VISITORS LIB/none.jar
+not-a-jar: -textui -visitors VISITORS FILES/list.txt
+java-file: -textui -visitors VISITORS FILES/A.java
+prefs-missing: -textui -userPrefs nothing.prefs LIB/gson-2.14.0.jar
+source-info: -textui -low -sourceInfo nothing -visitors VISITORS LIB/gson-2.14.0.jar

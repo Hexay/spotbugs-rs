@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.10.5" sequence="0" timestamp="1500000000000" analysisTimestamp="1500000001000" release="">
+  <Project>
+    <SrcDir>packed.zip</SrcDir>
+    <SrcDir>source/main</SrcDir>
+  </Project>
+  <BugInstance type="DM_EXIT" priority="2" abbrev="Dm" category="BAD_PRACTICE">
+    <Class classname="Small"><SourceLine classname="Small" start="1" end="2" sourcefile="Small.java"/></Class>
+    <SourceLine classname="Big" start="1" end="1" sourcefile="Big.java"/>
+    <SourceLine classname="Middle$1" start="1" end="1"/>
+    <SourceLine classname="p.q.B$1" start="1" end="1"/>
+    <SourceLine classname="p.q.Lost" start="2" end="2" sourcefile="Lost.java"/>
+  </BugInstance>
+  <FindBugsSummary timestamp="Fri, 14 Jul 2017 03:40:00 +0100" total_classes="3" referenced_classes="4" total_bugs="1" total_size="6" num_packages="0"/>
+</BugCollection>

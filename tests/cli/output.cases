@@ -1,0 +1,80 @@
+# Report formats, see tools/parity-cases.sh
+text: -textui -low -visitors VISITORS TESTCASES/testcases.jar
+text-default-priority: -textui -visitors VISITORS TESTCASES/testcases.jar
+text-high: -textui -high -visitors VISITORS TESTCASES/testcases.jar
+text-experimental: -textui -experimental -visitors VISITORS TESTCASES/testcases.jar
+text-long-codes: -textui -low -longBugCodes -visitors VISITORS TESTCASES/testcases.jar
+text-relaxed: -textui -relaxed -visitors VISITORS TESTCASES/testcases.jar
+text-gson: -textui -low -visitors VISITORS LIB/gson-2.14.0.jar
+text-missing-classes: -textui -low -visitors VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+text-quiet: -textui -low -quiet -visitors VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+sorted: -textui -low -sortByClass -visitors VISITORS TESTCASES/testcases.jar
+sorted-long-codes: -textui -low -sortByClass -longBugCodes -maxRank 14 -visitors VISITORS TESTCASES/testcases.jar
+sorted-relaxed: -textui -relaxed -sortByClass -visitors VISITORS LIB/gson-2.14.0.jar
+sort-by-rank: -textui -low -sortByRank -visitors VISITORS LIB/gson-2.14.0.jar
+emacs: -textui -low -emacs -visitors VISITORS TESTCASES/testcases.jar
+emacs-gson: -textui -low -emacs -visitors VISITORS LIB/gson-2.14.0.jar
+html: -textui -low -html -visitors VISITORS TESTCASES/testcases.jar
+html-gson: -textui -low -html -visitors VISITORS LIB/gson-2.14.0.jar
+html-plain: -textui -low -html:plain.xsl -visitors VISITORS LIB/gson-2.14.0.jar
+html-fancy: -textui -low -html:fancy.xsl -visitors VISITORS LIB/gson-2.14.0.jar
+html-fancy-hist: -textui -low -html:fancy-hist.xsl -visitors VISITORS LIB/gson-2.14.0.jar
+html-color: -textui -low -html:color.xsl -visitors VISITORS LIB/gson-2.14.0.jar
+html-summary: -textui -low -html:summary.xsl -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+html-unknown-stylesheet: -textui -low -html:nothing.xsl -visitors VISITORS LIB/gson-2.14.0.jar
+html-no-bugs: -textui -low -html -visitors BadAppletConstructor LIB/slf4j-api-2.0.20.jar
+html-missing-classes: -textui -low -html -visitors FindBugsSummaryStats,VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+html-plain-testcases: -textui -low -html:plain.xsl -visitors VISITORS TESTCASES/testcases.jar
+html-fancy-testcases: -textui -low -html:fancy.xsl -visitors VISITORS TESTCASES/testcases.jar
+html-fancy-hist-testcases: -textui -low -html:fancy-hist.xsl -visitors VISITORS TESTCASES/testcases.jar
+html-color-testcases: -textui -low -html:color.xsl -visitors VISITORS TESTCASES/testcases.jar
+html-summary-testcases: -textui -low -html:summary.xsl -visitors FindBugsSummaryStats,VISITORS TESTCASES/testcases.jar
+xdocs: -textui -low -xdocs -visitors VISITORS TESTCASES/testcases.jar
+xdocs-gson: -textui -low -xdocs -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+xdocs-missing-classes: -textui -low -xdocs -visitors VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+sarif: -textui -low -sarif -visitors VISITORS TESTCASES/testcases.jar
+sarif-gson: -textui -low -sarif -visitors VISITORS LIB/gson-2.14.0.jar
+sarif-missing-classes: -textui -low -sarif -visitors VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+sarif-no-bugs: -textui -low -sarif -visitors BadAppletConstructor LIB/slf4j-api-2.0.20.jar
+xml-minimal: -textui -low -xml:minimal -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+xml-abridged: -textui -low -xml:withAbridgedMessages -visitors FindBugsSummaryStats,VISITORS TESTCASES/testcases.jar
+xml-relaxed: -textui -relaxed -xml:withMessages -visitors FindBugsSummaryStats,VISITORS LIB/gson-2.14.0.jar
+xml-empty-part: -textui -low -xml: -visitors VISITORS LIB/gson-2.14.0.jar
+xml-unknown-part: -textui -low -xml:foo -visitors VISITORS LIB/gson-2.14.0.jar
+xml-unknown-part-file: -textui -low -xml:foo=@OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+xml-names: -textui -low -xml:withMessages -projectName A%20<b>%20project -release 1.0"x" -visitors VISITORS LIB/gson-2.14.0.jar
+xml-now: -textui -low -xml -timestampNow -visitors VISITORS LIB/gson-2.14.0.jar
+output-text: -textui -low -output @OUT@/a.txt -visitors VISITORS LIB/gson-2.14.0.jar
+output-gz: -textui -low -output @OUT@/a.txt.gz -visitors VISITORS LIB/gson-2.14.0.jar
+output-xml-option: -textui -low -xml:withMessages -output @OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+output-xml-extension: -textui -low -output @OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+output-fba-gz-extension: -textui -low -output @OUT@/a.fba.gz -visitors VISITORS LIB/gson-2.14.0.jar
+output-twice: -textui -low -output @OUT@/a.txt -outputFile @OUT@/b.txt -visitors VISITORS LIB/gson-2.14.0.jar
+output-unwritable: -textui -low -output @OUT@/no/a.txt -visitors VISITORS LIB/gson-2.14.0.jar
+output-directory: -textui -low -output @OUT@ -visitors VISITORS LIB/gson-2.14.0.jar
+file-xml: -textui -low -xml:withMessages=@OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+file-xml-plain: -textui -low -xml=@OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+file-unwritable: -textui -low -xml=@OUT@/no/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+file-all: -textui -low -xml:withMessages=@OUT@/a.xml.gz -html=@OUT@/a.html -html:plain.xsl=@OUT@/plain.html -sarif=@OUT@/a.sarif -xdocs=@OUT@/a.xdoc -emacs=@OUT@/a.emacs -sortByClass=@OUT@/a.txt -visitors VISITORS LIB/gson-2.14.0.jar
+file-and-stdout: -textui -low -xml=@OUT@/a.xml -emacs -visitors VISITORS LIB/gson-2.14.0.jar
+file-same-twice: -textui -low -xml=@OUT@/a.xml -emacs=@OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+file-and-output: -textui -low -xml=@OUT@/a.xml -emacs=@OUT@/a.txt -output @OUT@/b.txt -visitors VISITORS LIB/gson-2.14.0.jar
+two-on-stdout: -textui -low -sortByClass -emacs -visitors VISITORS LIB/gson-2.14.0.jar
+two-streaming-on-stdout: -textui -low -emacs -emacs -xml -visitors VISITORS LIB/gson-2.14.0.jar
+several-missing-classes: -textui -low -xml=@OUT@/a.xml -emacs=@OUT@/a.txt -visitors VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+xml-second: -textui -low -emacs=@OUT@/a.txt -xml=@OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+xml-second-messages: -textui -low -html=@OUT@/a.html -xml:withMessages=@OUT@/a.xml -visitors VISITORS LIB/gson-2.14.0.jar
+xml-twice: -textui -low -xml=@OUT@/a.xml -xml:withMessages=@OUT@/b.xml -visitors VISITORS LIB/gson-2.14.0.jar
+xml-second-missing-classes: -textui -low -sarif=@OUT@/a.sarif -xml:withMessages=@OUT@/a.xml -visitors VISITORS LIB/log4j-slf4j2-impl-2.26.1.jar
+xml-second-all-detectors: -textui -low -effort:max -html=@OUT@/a.html -xml:withMessages=@OUT@/a.xml LIB/slf4j-api-2.0.20.jar
+xml-plain-after-messages: -textui -low -effort:max -xml:withMessages=@OUT@/a.xml -xml=@OUT@/b.xml -xml:minimal=@OUT@/c.xml LIB/slf4j-api-2.0.20.jar
+xml-messages-after-plain: -textui -low -effort:max -xml=@OUT@/a.xml -xml:withMessages=@OUT@/b.xml LIB/slf4j-api-2.0.20.jar
+stylesheet-fails: -textui -low -html:color.xsl LIB/slf4j-api-2.0.20.jar
+stylesheet-fails-second: -textui -low -xml=@OUT@/a.xml -html:color.xsl=@OUT@/a.html LIB/slf4j-api-2.0.20.jar
+stylesheet-fails-first: -textui -low -html:color.xsl=@OUT@/a.html -emacs=@OUT@/a.txt LIB/slf4j-api-2.0.20.jar
+stylesheet-unknown-several: -textui -low -html:nothing.xsl=@OUT@/a.html -xml=@OUT@/a.xml LIB/slf4j-api-2.0.20.jar
+sarif-frames-with-sources: -textui -low -sarif -sourcepath SOURCES/../../../spotbugs/src/main/java FILES/hidden-supertypes/Leaking.class
+untidy-paths-xml: -textui -low -xml:withMessages -sourcepath SOURCES/../java -auxclasspath LIB//../lib/jsr305-3.0.2.jar LIB/..//lib/./slf4j-api-2.0.20.jar
+untidy-paths-sarif: -textui -low -sarif -sourcepath SOURCES//../java/. -visitors VISITORS TESTCASES/../testcases/testcases.jar
+untidy-paths-missing: -textui -low LIB/..//lib/./nothing.jar
+no-reporter: -textui -low -output @OUT@/a.xml.gz -visitors VISITORS LIB/gson-2.14.0.jar

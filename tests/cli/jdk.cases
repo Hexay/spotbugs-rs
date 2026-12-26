@@ -1,0 +1,6 @@
+# The file jrt-fs.jar, which stands for all classes of its JDK, see tools/parity-cases.sh
+jdk: -textui -low JDK_HOME/lib/jrt-fs.jar
+jdk-xml: -textui -low -xml JDK_HOME/lib/jrt-fs.jar
+jdk-no-class-ok: -textui -low -xml -noClassOk JDK_HOME/lib/jrt-fs.jar
+jdk-and-jar: -textui -low -xml JDK_HOME/lib/jrt-fs.jar LIB/slf4j-api-2.0.20.jar
+jdk-aux: -textui -low -xml:withMessages -auxclasspath JDK_HOME/lib/jrt-fs.jar LIB/gson-2.14.0.jar
