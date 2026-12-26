@@ -1,0 +1,20 @@
+// Used by .github/workflows/installation.yml, set up as the README says.
+plugins {
+    id 'java'
+    id 'com.github.spotbugs' version '6.5.15'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://hexay.github.io/spotbugs-rs/maven' }
+}
+
+spotbugs {
+    toolVersion = "4.10.5-rs.${port}"
+    ignoreFailures = true
+}
+
+tasks.named('spotbugsMain') {
+    jvmArgs = ['-Dspotbugs.rs.verbose=true']
+    reports { create('xml') { required = true } }
+}

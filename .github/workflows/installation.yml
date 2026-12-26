@@ -1,0 +1,119 @@
+name: Installation
+
+# Tries the ways to install the latest release that the README describes.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  RAW: https://raw.githubusercontent.com/Hexay/spotbugs-rs/master
+  SAMPLE: https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar
+
+jobs:
+  script:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          curl -fsSL "$RAW/install.sh" | bash
+          curl -fsSLO "$SAMPLE"
+          ~/.local/bin/spotbugs -textui -low "$(basename "$SAMPLE")" | tee found.txt
+          test -s found.txt
+
+  powershell:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
+    runs-on: windows-2025
+    steps:
+      - shell: pwsh
+        run: |
+          irm "$env:RAW/install.ps1" | iex
+          spotbugs -version
+
+  scoop:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
+    runs-on: windows-2025
+    steps:
+      - shell: pwsh
+        run: |
+          irm get.scoop.sh -OutFile scoop.ps1
+          ./scoop.ps1 -RunAsAdmin
+          $env:Path += ";$HOME\scoop\shims"
+          scoop bucket add spotbugs-rs https://github.com/Hexay/spotbugs-rs
+          scoop install spotbugs-rs/spotbugs-rs
+          spotbugs -version
+
+  homebrew:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
+    runs-on: macos-15
+    steps:
+      - run: |
+          brew tap hexay/spotbugs-rs https://github.com/Hexay/spotbugs-rs
+          brew install hexay/spotbugs-rs/spotbugs-rs
+          brew test hexay/spotbugs-rs/spotbugs-rs
+
+  docker:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          curl -fsSLO "$SAMPLE"
+          docker run --rm -v "$PWD:/work" ghcr.io/hexay/spotbugs-rs -textui -low "$(basename "$SAMPLE")" | tee found.txt
+          test -s found.txt
+
+  action:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: Hexay/spotbugs-rs@master
+      - run: spotbugs -version
+
+  build-tools:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.14"
+      - run: |
+          cp -r tests/gradle/src tests/install/
+          version="$(gh release view --json tagName --jq .tagName)"
+          echo "VERSION=${version#v}" >>"$GITHUB_ENV"
+      - name: Gradle
+        run: |
+          gradle -p tests/install "-Pport=$VERSION" --console=plain spotbugsMain | tee gradle.log
+          grep 'spotbugs-rs: run by the port' gradle.log
+          grep '<BugInstance' tests/install/build/reports/spotbugs/main.xml
+      - name: Maven
+        run: |
+          mvn -B -f tests/install/pom.xml "-Dport=$VERSION" compile spotbugs:spotbugs | tee maven.log
+          grep 'spotbugs-rs: run by the port' maven.log
+          grep '<BugInstance' tests/install/target/spotbugsXml.xml
