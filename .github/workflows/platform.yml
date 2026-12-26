@@ -1,0 +1,86 @@
+name: Platform
+
+# The part of ci.yml for one system.
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_RELEASE_DEBUG: 0
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Test
+    runs-on: ${{ inputs.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: "11"
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v7
+        with:
+          name: port-${{ inputs.os }}
+          path: |
+            target/release/spotbugs
+            target/release/spotbugs.exe
+      - run: |
+          PATH="$PATH:$(brew --prefix coreutils 2>/dev/null || true)/libexec/gnubin"
+          bash tools/fetch-oracle.sh --no-testcases
+      - run: cargo test --release --locked
+
+  compare:
+    name: Compare ${{ matrix.suite.name }}
+    needs: test
+    runs-on: ${{ inputs.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - { name: text, run: tools/parity-ci.sh text }
+          - { name: XML, run: tools/parity-ci.sh xml }
+          - { name: options, run: tools/parity-ci.sh options }
+          - { name: output, run: tools/parity-ci.sh output }
+          - { name: input, run: tools/parity-ci.sh inputs jdk missing rare decorators source-info training }
+          - { name: jar, run: tools/build-jar.sh && bash tools/parity-jar.sh }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: "11"
+      # The scripts are written for GNU tools and a current bash.
+      - if: runner.os == 'macOS'
+        run: |
+          brew install --quiet bash coreutils gnu-sed findutils
+          for tool in coreutils gnu-sed findutils; do
+            echo "$(brew --prefix)/opt/$tool/libexec/gnubin" >>"$GITHUB_PATH"
+          done
+      # What Java prints does not change, and takes most of the time.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            oracle
+            upstream
+          key: oracle-2-${{ inputs.os }}-${{ matrix.suite.name }}-${{ hashFiles('tests/cli/**', 'tools/parity*.*', 'tools/mask.sh') }}
+          restore-keys: oracle-2-${{ inputs.os }}-${{ matrix.suite.name }}-
+      - run: bash tools/fetch-oracle.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: port-${{ inputs.os }}
+          path: target/release
+      - run: chmod +x target/release/* && bash ${{ matrix.suite.run }}

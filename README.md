@@ -6,7 +6,7 @@
 
 An unofficial Rust port of [SpotBugs](https://spotbugs.github.io/) 4.10.5, which finds bugs in Java programs.
 
-- **Fast.** 3 to 5 times faster than SpotBugs, with a tenth of the CPU time and a third of the memory.
+- **Fast.** About 3 to 5 times faster than SpotBugs, with a tenth of the CPU time and a third of the memory.
 - **Drop-in.** The same options, filters and report formats. Change one line in Gradle or Maven.
 - **Exact.** Reports are compared with SpotBugs byte for byte. [What can differ](docs/parity.md) is mostly the
   order of some results.
