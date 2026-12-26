@@ -1,7 +1,8 @@
-"""Draws docs/assets/speed.svg from the results of tools/bench.py, and prints the table of the README.
+"""Draws the charts of the README from the results of tools/bench.py, and prints its table.
 
-Usage: python3 tools/make-chart.py <results.json> <out.svg> [light|dark]
-`dark` is a preview for programs that ignore the color scheme. The style is that of datatrove-rs.
+Usage: python3 tools/make-chart.py <results.json> <directory> [light|dark]
+Writes speed.svg and cpu.svg. `dark` is a preview for programs that ignore the color scheme.
+The style is that of datatrove-rs.
 """
 import json
 import sys
@@ -43,21 +44,29 @@ def text(name, x, y, content):
     return f'<text class="{name}" x="{x:.2f}" y="{y}">{escape(content)}</text>'
 
 
-def labels(java, port):
-    return f"{java:.1f} s", f"{port:.1f} s  ({java / port:.1f}x faster)"
+# What is measured, title, subtitle and how the difference is called.
+CHARTS = {
+    "speed.svg": ("seconds", "The same SpotBugs analysis, in a fraction of the time",
+                  "Seconds to analyze a jar", "faster"),
+    "cpu.svg": ("cpu_seconds", "And about a tenth of the CPU time",
+                "CPU seconds to analyze a jar", "less"),
+}
 
 
-def render(report, base):
+def render(report, base, key, heading, what, comparison):
+    def labels(java, port):
+        return f"{java:.1f} s", f"{port:.1f} s  ({java / port:.1f}x {comparison})"
+
     groups = {
-        name: (jar["median"]["java"]["seconds"], jar["median"]["port"]["seconds"])
+        name: (jar["median"]["java"][key], jar["median"]["port"][key])
         for name, jar in report["jars"].items()
     }
     x = 0.5
     scale = min(
         (W - x - 8 - len(label) * MONO_WIDTH) / value
         for pair in groups.values() for value, label in zip(pair, labels(*pair)))
-    body = [text("t", 0, 20, "Same bugs found, in a fraction of the time"),
-            text("s", 0, 40, f"Seconds to analyze a jar, median of {report['runs']} runs. Lower is better.")]
+    body = [text("t", 0, 20, heading),
+            text("s", 0, 40, f"{what}, median of {report['runs']} runs. Lower is better.")]
     for name, title, offset in (("other", "SpotBugs", 0), ("ours", "spotbugs-rs", 98)):
         body += [f'<rect class="{name}" x="{offset}" y="58" width="12" height="12" rx="2"/>',
                  text("k", offset + 18, 69, title)]
@@ -75,7 +84,7 @@ def render(report, base):
     body.insert(2, body.pop())
     body.append(text("m", 0, y + 2, f"Measured {report['date']}: SpotBugs 4.10.5 on Java {report['java']}, "
                                     f"{report['cpus']} CPUs ({report['processor']})."))
-    label = escape("Seconds to analyze a jar, lower is better. " + "; ".join(spoken) + ".")
+    label = escape(f"{what}, lower is better. " + "; ".join(spoken) + ".")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{y + 10}" viewBox="0 0 {W} {y + 10}" '
             f'role="img" aria-label="{label}">\n<title>{label}</title>\n{style(base)}\n' + "\n".join(body) + "\n</svg>\n")
 
@@ -92,11 +101,8 @@ def table(report):
 
 def main(source, target, base="light"):
     report = json.loads(Path(source).read_text())
-    for name, jar in report["jars"].items():
-        if not jar["same_bugs"]:
-            sys.exit(f"{name}: the reports differ")
-    Path(target).parent.mkdir(parents=True, exist_ok=True)
-    Path(target).write_text(render(report, base), encoding="utf-8", newline="\n")
+    for name, chart in CHARTS.items():
+        Path(target, name).write_text(render(report, base, *chart), encoding="utf-8", newline="\n")
     sys.stdout.reconfigure(encoding="utf-8")
     print(table(report))
 

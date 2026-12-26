@@ -1,0 +1,302 @@
+{
+ "date": "2026-12-26",
+ "runs": 5,
+ "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+ "cpus": 4,
+ "system": "Linux x86_64",
+ "java": "17.0.21.1",
+ "jars": {
+  "guava-33.3.1-jre": {
+   "bugs": 1377,
+   "same_bugs": false,
+   "same_bytes": false,
+   "median": {
+    "java": {
+     "seconds": 30.70168805700007,
+     "cpu_seconds": 98.717389,
+     "peak_mb": 746.6953125
+    },
+    "port": {
+     "seconds": 10.38442833399995,
+     "cpu_seconds": 10.382211,
+     "peak_mb": 242.90234375
+    }
+   },
+   "runs": {
+    "java": [
+     {
+      "seconds": 29.229748029999996,
+      "cpu_seconds": 94.29882099999999,
+      "peak_mb": 632.93359375
+     },
+     {
+      "seconds": 30.574762051999983,
+      "cpu_seconds": 98.52921400000001,
+      "peak_mb": 754.2265625
+     },
+     {
+      "seconds": 33.81946348500003,
+      "cpu_seconds": 108.210882,
+      "peak_mb": 657.46484375
+     },
+     {
+      "seconds": 31.26161485,
+      "cpu_seconds": 100.861995,
+      "peak_mb": 746.6953125
+     },
+     {
+      "seconds": 30.70168805700007,
+      "cpu_seconds": 98.717389,
+      "peak_mb": 828.1484375
+     }
+    ],
+    "port": [
+     {
+      "seconds": 10.35335418999989,
+      "cpu_seconds": 10.352285,
+      "peak_mb": 246.87109375
+     },
+     {
+      "seconds": 10.419998889999988,
+      "cpu_seconds": 10.418383,
+      "peak_mb": 242.890625
+     },
+     {
+      "seconds": 10.424164066999992,
+      "cpu_seconds": 10.422977,
+      "peak_mb": 242.796875
+     },
+     {
+      "seconds": 10.349041967999938,
+      "cpu_seconds": 10.348062,
+      "peak_mb": 244.8359375
+     },
+     {
+      "seconds": 10.38442833399995,
+      "cpu_seconds": 10.382211,
+      "peak_mb": 242.90234375
+     }
+    ]
+   }
+  },
+  "spring-core-6.2.1": {
+   "bugs": 706,
+   "same_bugs": true,
+   "same_bytes": true,
+   "median": {
+    "java": {
+     "seconds": 22.94518245200004,
+     "cpu_seconds": 74.508078,
+     "peak_mb": 725.5234375
+    },
+    "port": {
+     "seconds": 7.493155857000033,
+     "cpu_seconds": 7.492297,
+     "peak_mb": 230.1953125
+    }
+   },
+   "runs": {
+    "java": [
+     {
+      "seconds": 21.303204393999977,
+      "cpu_seconds": 69.934259,
+      "peak_mb": 760.8984375
+     },
+     {
+      "seconds": 25.279055634999963,
+      "cpu_seconds": 82.176782,
+      "peak_mb": 682.390625
+     },
+     {
+      "seconds": 21.777993045000017,
+      "cpu_seconds": 70.96651399999999,
+      "peak_mb": 630.0859375
+     },
+     {
+      "seconds": 22.94518245200004,
+      "cpu_seconds": 74.508078,
+      "peak_mb": 725.5234375
+     },
+     {
+      "seconds": 24.69022157699999,
+      "cpu_seconds": 80.310688,
+      "peak_mb": 746.19921875
+     }
+    ],
+    "port": [
+     {
+      "seconds": 7.493155857000033,
+      "cpu_seconds": 7.492297,
+      "peak_mb": 230.1953125
+     },
+     {
+      "seconds": 7.452629883999975,
+      "cpu_seconds": 7.451934,
+      "peak_mb": 229.83984375
+     },
+     {
+      "seconds": 7.623523434000049,
+      "cpu_seconds": 7.6224229999999995,
+      "peak_mb": 230.21484375
+     },
+     {
+      "seconds": 7.470171421999908,
+      "cpu_seconds": 7.469399,
+      "peak_mb": 228.60546875
+     },
+     {
+      "seconds": 7.673266485999989,
+      "cpu_seconds": 7.672297,
+      "peak_mb": 230.22265625
+     }
+    ]
+   }
+  },
+  "jackson-databind-2.18.2": {
+   "bugs": 868,
+   "same_bugs": false,
+   "same_bytes": false,
+   "median": {
+    "java": {
+     "seconds": 24.963954368000145,
+     "cpu_seconds": 80.882188,
+     "peak_mb": 736.96484375
+    },
+    "port": {
+     "seconds": 7.838610225999901,
+     "cpu_seconds": 7.837624999999999,
+     "peak_mb": 201.97265625
+    }
+   },
+   "runs": {
+    "java": [
+     {
+      "seconds": 24.963954368000145,
+      "cpu_seconds": 80.882188,
+      "peak_mb": 684.08984375
+     },
+     {
+      "seconds": 24.28435784699991,
+      "cpu_seconds": 78.681309,
+      "peak_mb": 736.96484375
+     },
+     {
+      "seconds": 24.572645674000114,
+      "cpu_seconds": 79.586727,
+      "peak_mb": 689.65625
+     },
+     {
+      "seconds": 26.348900893000064,
+      "cpu_seconds": 85.717342,
+      "peak_mb": 769.65625
+     },
+     {
+      "seconds": 25.87859299899992,
+      "cpu_seconds": 84.17539099999999,
+      "peak_mb": 738.8046875
+     }
+    ],
+    "port": [
+     {
+      "seconds": 7.827486016999956,
+      "cpu_seconds": 7.826771,
+      "peak_mb": 201.859375
+     },
+     {
+      "seconds": 7.87789017099999,
+      "cpu_seconds": 7.876564,
+      "peak_mb": 199.796875
+     },
+     {
+      "seconds": 7.828356364000001,
+      "cpu_seconds": 7.827565000000001,
+      "peak_mb": 201.9765625
+     },
+     {
+      "seconds": 7.838610225999901,
+      "cpu_seconds": 7.837624999999999,
+      "peak_mb": 201.97265625
+     },
+     {
+      "seconds": 7.865407487000084,
+      "cpu_seconds": 7.864510999999999,
+      "peak_mb": 203.84765625
+     }
+    ]
+   }
+  },
+  "commons-lang3-3.17.0": {
+   "bugs": 313,
+   "same_bugs": true,
+   "same_bytes": true,
+   "median": {
+    "java": {
+     "seconds": 14.89973172100008,
+     "cpu_seconds": 49.990918,
+     "peak_mb": 665.734375
+    },
+    "port": {
+     "seconds": 3.2091009700000086,
+     "cpu_seconds": 3.20818,
+     "peak_mb": 161.5703125
+    }
+   },
+   "runs": {
+    "java": [
+     {
+      "seconds": 14.849392032999958,
+      "cpu_seconds": 49.678492999999996,
+      "peak_mb": 706.15234375
+     },
+     {
+      "seconds": 14.706683616999953,
+      "cpu_seconds": 49.368238999999996,
+      "peak_mb": 593.19921875
+     },
+     {
+      "seconds": 14.89973172100008,
+      "cpu_seconds": 50.011233000000004,
+      "peak_mb": 631.7890625
+     },
+     {
+      "seconds": 15.175757342999987,
+      "cpu_seconds": 50.657745,
+      "peak_mb": 704.93359375
+     },
+     {
+      "seconds": 15.006959848000179,
+      "cpu_seconds": 49.990918,
+      "peak_mb": 665.734375
+     }
+    ],
+    "port": [
+     {
+      "seconds": 3.2091009700000086,
+      "cpu_seconds": 3.20818,
+      "peak_mb": 161.5703125
+     },
+     {
+      "seconds": 3.2276881989998856,
+      "cpu_seconds": 3.227049,
+      "peak_mb": 161.5703125
+     },
+     {
+      "seconds": 3.2059990789998665,
+      "cpu_seconds": 3.205374,
+      "peak_mb": 161.55859375
+     },
+     {
+      "seconds": 3.2385955959998682,
+      "cpu_seconds": 3.23798,
+      "peak_mb": 161.57421875
+     },
+     {
+      "seconds": 3.1882103150001058,
+      "cpu_seconds": 3.187679,
+      "peak_mb": 161.578125
+     }
+    ]
+   }
+  }
+ }
+}

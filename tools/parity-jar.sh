@@ -70,6 +70,7 @@ slf4j="$lib/slf4j-api-2.0.20.jar"
 compare port jar-text "${jar[@]}" -textui -low "$slf4j"
 compare port jar-without-interface "${jar[@]}" -low "$slf4j"
 compare port jar-version "${jar[@]}" -version
+compare port jar-version-without-screen -Djava.awt.headless=true "${jar[@]}" -version
 compare port configuration "${jar[@]}" -textui -printConfiguration
 compare port no-files "${jar[@]}" -textui
 compare port unknown-option "${direct[@]}" -unknown "$slf4j"

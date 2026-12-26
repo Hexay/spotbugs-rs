@@ -1,7 +1,7 @@
 //! Ports of `LaunchAppropriateUI`, `ShowHelp` and `Version`.
 
 use super::stop::{Result, GENERAL_OPTIONS};
-use super::Stop;
+use super::{Launch, Stop};
 use crate::bugs::Plugin;
 use crate::installation;
 use crate::java::{file_uri, LINE_END};
@@ -9,17 +9,21 @@ use crate::java::{file_uri, LINE_END};
 const VERSION: &str = "4.10.5";
 
 /// The first argument can name the user interface; returns the others for the text one.
-/// Otherwise `interface` can, which is the property `findbugs.launchUI`.
-pub fn text_arguments<'a>(args: &'a [String], interface: Option<&str>) -> Result<&'a [String]> {
+/// Otherwise `findbugs.launchUI` can. Without a screen the original only has the text one, even for
+/// `-version`.
+pub fn text_arguments(launch: &Launch) -> Result<&[String]> {
+    let args = &launch.args[..];
     let is_text = |arg: &String| {
         arg == "-output" || arg == "-xml" || arg.ends_with(".class") || arg.ends_with(".jar")
     };
     match args.first().map(String::as_str) {
         Some("-textui") => Ok(&args[1..]),
+        Some("-version" | "-help") if launch.is_headless => Ok(&args[1..]),
         Some("-version") => Err(release_text()),
         Some("-help") => Err(Stop::Done(commands_text())),
         Some("-gui" | "-gui1" | "-gui2") => Err(no_window()),
-        _ => match interface {
+        _ if launch.is_headless => Ok(args),
+        _ => match launch.interface.as_deref() {
             Some("textui" | "0") => Ok(args),
             Some("version" | "1001") => Err(release_text()),
             Some("help" | "1000") => Err(Stop::Done(commands_text())),

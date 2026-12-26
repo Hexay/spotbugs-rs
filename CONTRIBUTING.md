@@ -46,11 +46,12 @@ A change must not make any of these worse. How to port a detector is in
 ## Benchmark
 
 The workflow Benchmark runs `tools/bench.py`. Save its result as `docs/assets/speed.json` and draw the
-chart with `python3 tools/make-chart.py docs/assets/speed.json docs/assets/speed.svg`, which also prints
-the table for the README.
+charts with `python3 tools/make-chart.py docs/assets/speed.json docs/assets`, which also prints the table
+for the README.
 
 ## Releasing
 
-Set the version in `Cargo.toml` and in the README, let CI pass, then push a tag such as `v0.1.0`. The workflow Release builds the
-executables, the jar and the container image, and updates the Maven repository (branch `gh-pages`), the
-Homebrew formula and the Scoop manifest. The workflow Installation then tries every way to install it.
+Set the version in `Cargo.toml` and in the README, let CI pass, then push a tag such as `v0.1.0`. The
+workflow Release builds the executables, the jar and the container image, and updates the Maven repository
+(branch `gh-pages`), the Homebrew formula and the Scoop manifest. The workflow Installation then tries
+every way to install it.

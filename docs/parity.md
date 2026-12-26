@@ -8,6 +8,10 @@ files, in every report format. Where SpotBugs has a bug, the port has it too.
 - **Order of some results.** Java orders some sets by the identity of its objects, which depends on the
   JVM. The same bugs, or the lines within one, can then come in another order. SARIF and plain text show
   only one line of a bug, so they can name another of two equally good ones.
+- **Bugs that SpotBugs itself does not always find.** For the same reason its list of bugs can change
+  between JVMs or options. Guava 33.3.1 has 1377 or 1398 depending on `-XX:hashCode` on Java 17, all of the
+  difference in `NP_PARAMETER_MUST_BE_NONNULL_BUT_MARKED_AS_NULLABLE`. The port reports the same 1398 bugs as
+  SpotBugs does with `-XX:hashCode=0`.
 - **Damaged input.** For classes that no compiler produces, malformed reports and invalid XPath, the error
   text can differ.
 - **Archives.** `rejarForAnalysis` does not write Zip64 entries or dates after 2038. JDK images made with

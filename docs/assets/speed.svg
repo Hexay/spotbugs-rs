@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424" role="img" aria-label="Seconds to analyze a jar, lower is better. guava-33.3.1-jre: SpotBugs 30.7 s, spotbugs-rs 10.4 s  (3.0x faster); spring-core-6.2.1: SpotBugs 22.9 s, spotbugs-rs 7.5 s  (3.1x faster); jackson-databind-2.18.2: SpotBugs 25.0 s, spotbugs-rs 7.8 s  (3.2x faster); commons-lang3-3.17.0: SpotBugs 14.9 s, spotbugs-rs 3.2 s  (4.6x faster).">
+<title>Seconds to analyze a jar, lower is better. guava-33.3.1-jre: SpotBugs 30.7 s, spotbugs-rs 10.4 s  (3.0x faster); spring-core-6.2.1: SpotBugs 22.9 s, spotbugs-rs 7.5 s  (3.1x faster); jackson-databind-2.18.2: SpotBugs 25.0 s, spotbugs-rs 7.8 s  (3.2x faster); commons-lang3-3.17.0: SpotBugs 14.9 s, spotbugs-rs 3.2 s  (4.6x faster).</title>
+<style>
+.t{font:600 15px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.s{font:13px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.g{font:600 13px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.k{font:13px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.v{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.vo{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.m{font:12px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.t{fill:#0b0b0b}
+.g{fill:#0b0b0b}
+.vo{fill:#0b0b0b}
+.s{fill:#52514e}
+.k{fill:#52514e}
+.v{fill:#52514e}
+.m{fill:#6f6d67}
+.ours{fill:#2a78d6}
+.other{fill:#898781}
+.axis{stroke:#c3c2b7}
+@media (prefers-color-scheme:dark){
+.t{fill:#f0efec}
+.g{fill:#f0efec}
+.vo{fill:#f0efec}
+.s{fill:#c3c2b7}
+.k{fill:#c3c2b7}
+.v{fill:#c3c2b7}
+.m{fill:#98968f}
+.ours{fill:#3987e5}
+.other{fill:#6e6d68}
+.axis{stroke:#383835}
+}
+</style>
+<text class="t" x="0.00" y="20">The same SpotBugs analysis, in a fraction of the time</text>
+<text class="s" x="0.00" y="40">Seconds to analyze a jar, median of 5 runs. Lower is better.</text>
+<line class="axis" x1="0.5" y1="78" x2="0.5" y2="392"/>
+<rect class="other" x="0" y="58" width="12" height="12" rx="2"/>
+<text class="k" x="18.00" y="69">SpotBugs</text>
+<rect class="ours" x="98" y="58" width="12" height="12" rx="2"/>
+<text class="k" x="116.00" y="69">spotbugs-rs</text>
+<text class="g" x="0.00" y="94">guava-33.3.1-jre</text>
+<path class="other" d="M0.5,104 h660.70 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-660.70 z"/>
+<text class="v" x="673.20" y="118.5">30.7 s</text>
+<path class="ours" d="M0.5,128 h220.83 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-220.83 z"/>
+<text class="vo" x="233.33" y="142.5">10.4 s  (3.0x faster)</text>
+<text class="g" x="0.00" y="174">spring-core-6.2.1</text>
+<path class="other" d="M0.5,184 h492.77 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-492.77 z"/>
+<text class="v" x="505.27" y="198.5">22.9 s</text>
+<path class="ours" d="M0.5,208 h158.23 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-158.23 z"/>
+<text class="vo" x="170.73" y="222.5">7.5 s  (3.1x faster)</text>
+<text class="g" x="0.00" y="254">jackson-databind-2.18.2</text>
+<path class="other" d="M0.5,264 h536.48 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-536.48 z"/>
+<text class="v" x="548.98" y="278.5">25.0 s</text>
+<path class="ours" d="M0.5,288 h165.71 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-165.71 z"/>
+<text class="vo" x="178.21" y="302.5">7.8 s  (3.2x faster)</text>
+<text class="g" x="0.00" y="334">commons-lang3-3.17.0</text>
+<path class="other" d="M0.5,344 h318.58 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-318.58 z"/>
+<text class="v" x="331.08" y="358.5">14.9 s</text>
+<path class="ours" d="M0.5,368 h65.48 a4.00,4.00 0 0 1 4.00,4.00 v12.00 a4.00,4.00 0 0 1 -4.00,4.00 h-65.48 z"/>
+<text class="vo" x="77.98" y="382.5">3.2 s  (4.6x faster)</text>
+<text class="m" x="0.00" y="416">Measured 2026-12-26: SpotBugs 4.10.5 on Java 17.0.21.1, 4 CPUs (INTEL(R) XEON(R) PLATINUM 8573C).</text>
+</svg>

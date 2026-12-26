@@ -18,8 +18,10 @@ const LAUNCH_UI: &str = "findbugs.launchUI";
 pub struct Launch {
     pub args: Vec<String>,
     java_home: Option<PathBuf>,
-    /// `findbugs.launchUI`, or `textui` without a screen.
+    /// `findbugs.launchUI`
     pub interface: Option<String>,
+    /// `GraphicsEnvironment.isHeadless`, as far as the caller tells.
+    pub is_headless: bool,
 }
 
 impl Launch {
@@ -70,9 +72,7 @@ impl Launch {
         let (name, value) = property.split_once('=').unwrap_or((property, ""));
         match name {
             LAUNCH_UI => self.interface = Some(value.to_owned()),
-            "java.awt.headless" if value.eq_ignore_ascii_case("true") => {
-                self.interface = Some("textui".to_owned());
-            }
+            "java.awt.headless" => self.is_headless = value.eq_ignore_ascii_case("true"),
             _ if PROPERTIES.lines().any(|known| known == name) => {
                 let message = format!("the system property {name} is not supported");
                 return Err(Stop::Unsupported(message));

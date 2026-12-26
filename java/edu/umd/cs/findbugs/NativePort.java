@@ -1,5 +1,6 @@
 package edu.umd.cs.findbugs;
 
+import java.awt.GraphicsEnvironment;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -169,6 +170,10 @@ public final class NativePort {
             if (name.equals("java.awt.headless") || OF_THE_JVM.stream().noneMatch(name::startsWith)) {
                 passed.add(name + "=" + properties.getProperty(name));
             }
+        }
+        boolean namesText = args.length > 0 && args[0].equals("-textui");
+        if (main == LaunchAppropriateUI.class && !namesText && GraphicsEnvironment.isHeadless()) {
+            passed.add("java.awt.headless=true");
         }
         request.add(Integer.toString(passed.size()));
         request.addAll(passed);

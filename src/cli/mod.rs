@@ -45,7 +45,7 @@ pub fn parse(args: &[String]) -> Result<Settings> {
 fn parse_launch(launch: &Launch) -> Result<Settings> {
     let java_home = launch.java_home();
     java_home.iter().for_each(|home| use_jdk(home));
-    let args = launch::text_arguments(&launch.args, launch.interface.as_deref())?;
+    let args = launch::text_arguments(launch)?;
     let (arguments, files) = split(args)?;
     let mut settings = Settings { java_home, ..Settings::default() };
     for argument in arguments {

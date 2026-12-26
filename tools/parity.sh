@@ -32,6 +32,8 @@ written="$native_root/target/parity/written-$$"
 trap 'rm -rf "$written"' EXIT
 stdin="${STDIN_FILE:-/dev/null}"
 [ -z "${JDK:-}" ] || export JAVA_HOME="$JDK"
+# On Linux the original ignores -version and -help without a screen, which the executable does not.
+export DISPLAY="${DISPLAY:-:0}"
 
 # The full compiler takes five times the CPU time in such short runs.
 oracle() { one_jvm "${JDK:+$JDK/bin/}java" "-Xmx${ORACLE_HEAP:-1g}" -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -jar "$jar" "$@" <"$stdin"; }

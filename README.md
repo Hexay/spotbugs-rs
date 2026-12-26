@@ -1,91 +1,137 @@
-# SpotBugs in Rust
+# spotbugs-rs
 
-A port of the command line of SpotBugs 4.10.5. It aims for the same output as the Java original,
-byte for byte: stdout, stderr, exit code and written files.
+[![CI](https://github.com/Hexay/spotbugs-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/Hexay/spotbugs-rs/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Hexay/spotbugs-rs)](https://github.com/Hexay/spotbugs-rs/releases/latest)
+[![License](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue.svg)](LICENSE)
 
-## Use
+An unofficial Rust port of [SpotBugs](https://spotbugs.github.io/) 4.10.5, which finds bugs in Java programs.
 
+- **Fast.** 3 to 5 times faster than SpotBugs, with a tenth of the CPU time and a third of the memory.
+- **Drop-in.** The same options, filters and report formats. Change one line in Gradle or Maven.
+- **Exact.** Reports are compared with SpotBugs byte for byte. [What can differ](docs/parity.md) is mostly the
+  order of some results.
+- **Safe fallback.** With the drop-in jar, whatever is not ported, such as plugins, runs the original Java code.
+
+<p align="center">
+  <img src="docs/assets/speed.svg" width="720"
+       alt="Seconds to analyze a jar. Guava: SpotBugs 30.7, spotbugs-rs 10.4. Spring Core: 22.9 and 7.5. Jackson Databind: 25.0 and 7.8. Commons Lang: 14.9 and 3.2.">
+</p>
+
+## Quick start
+
+A JDK or JRE (11 or later) must be installed, because the analysis reads its classes.
+
+**Linux and macOS**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Hexay/spotbugs-rs/master/install.sh | bash
 ```
-bash tools/build.sh          # target/release/spotbugs.exe
-spotbugs -textui -low -xml:withMessages -output report.xml app.jar
+
+**Windows** (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/Hexay/spotbugs-rs/master/install.ps1 | iex
 ```
 
-- A JDK is still needed, because the classes under analysis refer to its classes. It is found
-  through `JAVA_HOME`. The port has been compared with SpotBugs on Windows only: mostly on
-  JDK 11, less on 25 and least on 17. The version matters, because newer ones order copied sets
-  and print numbers differently. Set `JDK` to a directory to run the comparisons on another one.
-- To replace an installation, put the executable into its `bin` folder, next to `lib`. Some output
-  mentions the jars there.
-- The other programs in `bin` are included. The name of the executable selects one: a copy named
-  `fb`, `computeBugHistory`, `unionBugs` and so on behaves like that script. `fb analyze` and the
-  other `fb` commands work as well.
+Then:
 
-## With Maven, Gradle and Ant, and without gaps
-
-```
-bash tools/build-jar.sh      # target/jar/spotbugs.jar, after tools/build.sh
+```bash
+spotbugs -textui app.jar
+spotbugs -textui -html -output report.html app.jar
 ```
 
-This is the original `spotbugs.jar` with the executable inside. Put it in the place of the original,
-in the `lib` of an installation or as the `com.github.spotbugs:spotbugs:4.10.5` artifact of a build.
-Its main classes run the port, and go on in Java with whatever the port refuses: the window,
-plugins, system properties of SpotBugs, own stylesheets, another language or time zone.
+All [options of SpotBugs](https://spotbugs.readthedocs.io/en/stable/running.html) work the same.
 
-- Compared with the plugins 6.5.15 for Gradle and 4.10.5.0 for Maven, and with the `spotbugs` task
-  for Ant 1.10.15. The other Ant tasks stay in Java.
-- Programs that call SpotBugs as a library, such as Eclipse, get the Java code, as before.
-- The executable is for the system it was built on. It is unpacked into `~/.spotbugs-rs`.
-- `-Dspotbugs.rs.verbose=true` prints which of both did the work, `-Dspotbugs.rs=false` always uses
-  Java.
+## Gradle
 
-## What the executable alone does not replace
+Keep the SpotBugs plugin, and add the repository and the version to `build.gradle`:
 
-These end with a message that starts with `spotbugs-rs:` and exit code 2, not with a wrong report:
+```groovy
+repositories {
+    mavenCentral()
+    maven { url = 'https://hexay.github.io/spotbugs-rs/maven' }
+}
 
-- the graphical user interface
-- detectors from third-party plugins, which are Java code
-- the system properties of SpotBugs, `-pluginList`, `fb version -plugins`, stylesheets from the web
+spotbugs {
+    toolVersion = '4.10.5-rs.0.1.0'
+}
+```
 
-## Known differences
+## Maven
 
-- **Order of some results.** Java orders some sets by the identity of its objects, which depends on
-  the JVM. The same bugs, or the lines within one, can then come in another order. SARIF only
-  shows the first line of a bug, so it can name another of two equally good lines. Imitating it would
-  mean handing out hundreds of thousands of these identities in the exact order of one JVM version.
-- **Damaged input.** For classes that no compiler produces, malformed reports and invalid XPath, the
-  error text can differ. Java stack traces are imitated where they have been compared. The places
-  that are known to be incomplete are marked `TODO` in the source.
-- **Archives.** `rejarForAnalysis` does not write Zip64 entries or dates after 2038. JDK
-  images made with `jlink --compress` cannot be read.
+Keep the SpotBugs plugin, and replace the version of SpotBugs that it uses in `pom.xml`:
 
-Times, memory use and the time stamps in a report differ between any two runs, also of the original.
+```xml
+<pluginRepositories>
+  <pluginRepository>
+    <id>spotbugs-rs</id>
+    <url>https://hexay.github.io/spotbugs-rs/maven</url>
+  </pluginRepository>
+</pluginRepositories>
 
-## Speed
+<!-- in <build><plugins> -->
+<plugin>
+  <groupId>com.github.spotbugs</groupId>
+  <artifactId>spotbugs-maven-plugin</artifactId>
+  <version>4.10.5.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs</artifactId>
+      <version>4.10.5-rs.0.1.0</version>
+    </dependency>
+  </dependencies>
+</plugin>
+```
 
-Best of three runs with `-textui -low` on 2026-12-26, with JDK 11 and other work on the machine.
-`tools/compare-java-speed.py` repeats this; `tools/compare-speed.py` compares two builds of the port.
+## GitHub Actions
 
-| Jar | Java: time, CPU, memory | Port: time, CPU, memory |
-|---|---|---|
-| `asm-9.11.jar` | 13.6 s, 67.6 s, 500 MB | 2.1 s, 2.1 s, 113 MB |
-| `commons-io-2.22.0.jar` | 22.6 s, 116.9 s, 542 MB | 4.1 s, 4.0 s, 118 MB |
-| `bcel-6.13.0.jar` | 29.6 s, 167.2 s, 573 MB | 6.7 s, 6.7 s, 166 MB |
+```yaml
+- uses: Hexay/spotbugs-rs@v0.1.0
+- run: spotbugs -textui -sarif -output spotbugs.sarif app.jar
+```
 
-## Checking it against the original
+## Other ways to install
 
-Needs the Java distribution in `oracle/spotbugs-4.10.5`. Results of Java are cached in
-`oracle/cache`.
-
-| Script | Compares |
+| | |
 |---|---|
-| `tools/parity.sh <arguments>` | one command line |
-| `tools/parity-all.sh <arguments>` | many jars |
-| `tools/parity-modes.sh` | effort levels, relaxed mode, all detectors |
-| `tools/parity-cases.sh tests/cli/<name>.cases` | command-line options |
-| `tools/parity-launcher.sh`, `tools/parity-workflow.sh` | the scripts in `bin` |
-| `tools/parity-jar.sh` | the jar, also what it leaves to Java |
-| `tools/parity-gradle.sh <gradle>`, `tools/parity-maven.sh <mvn>`, `tools/parity-ant.sh` | the reports of the build plugins |
-| `tools/regress.sh` | jars and command-line options, after a change |
+| Homebrew | `brew tap hexay/spotbugs-rs https://github.com/Hexay/spotbugs-rs`<br>`brew install hexay/spotbugs-rs/spotbugs-rs` |
+| Scoop | `scoop bucket add spotbugs-rs https://github.com/Hexay/spotbugs-rs`<br>`scoop install spotbugs-rs/spotbugs-rs` |
+| Docker | `docker run --rm -v "$PWD:/work" ghcr.io/hexay/spotbugs-rs -textui app.jar` |
+| Cargo | `cargo install --git https://github.com/Hexay/spotbugs-rs` |
+| Ant and existing installations | Replace `lib/spotbugs.jar` with the `spotbugs.jar` of the [latest release](https://github.com/Hexay/spotbugs-rs/releases/latest) |
 
-`ORDER` in their output means that only the order described above differs. How detectors are ported
-is described in `docs/porting-detectors.md`.
+Executables are available for Linux (x86-64, ARM), macOS (Intel, Apple silicon) and Windows (x86-64).
+
+## Performance
+
+<p align="center">
+  <img src="docs/assets/cpu.svg" width="720"
+       alt="CPU seconds to analyze a jar. Guava: SpotBugs 98.7, spotbugs-rs 10.4. Spring Core: 74.5 and 7.5. Jackson Databind: 80.9 and 7.8. Commons Lang: 50.0 and 3.2.">
+</p>
+
+| Jar | Time | CPU time | Peak memory |
+|---|---:|---:|---:|
+| guava-33.3.1-jre | 30.7 → 10.4 s | 98.7 → 10.4 s | 747 → 243 MB |
+| spring-core-6.2.1 | 22.9 → 7.5 s | 74.5 → 7.5 s | 726 → 230 MB |
+| jackson-databind-2.18.2 | 25.0 → 7.8 s | 80.9 → 7.8 s | 737 → 202 MB |
+| commons-lang3-3.17.0 | 14.9 → 3.2 s | 50.0 → 3.2 s | 666 → 162 MB |
+
+SpotBugs → spotbugs-rs, median of 5 runs of `spotbugs -textui -low` on a GitHub-hosted runner with 4 CPUs.
+SpotBugs ran with the memory limit of its own script, 768 MB. The drop-in jar also has to start Java.
+[Raw data](docs/assets/speed.json), [script](tools/bench.py).
+
+## Good to know
+
+- The executable has no graphical interface and cannot load plugins such as FindSecBugs. It says so instead of
+  writing an incomplete report. The drop-in jar runs them with the original code.
+- Add `-Dspotbugs.rs.verbose=true` to the JVM arguments to see whether the drop-in jar used the port, and
+  `-Dspotbugs.rs=false` to turn it off.
+- Bugs of SpotBugs are ported too, so that results stay the same.
+
+More: [what is the same and what is not](docs/parity.md), [contributing](CONTRIBUTING.md).
+
+## License
+
+LGPL 2.1 or later, like SpotBugs, see [NOTICE.md](NOTICE.md). This is an independent project that is not
+affiliated with or endorsed by the SpotBugs project.
