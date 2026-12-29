@@ -14,7 +14,8 @@ jdk="${JDK:-${JAVA_HOME:-}}"
 jdk="$(cygpath -m "$jdk" 2>/dev/null || echo "$jdk")"
 
 expand() {
-  sed -e "s|JDK_HOME|${jdk// /%20}|g" -e "s|VISITORS|$visitors|g"-e "s|LIB|$oracle/spotbugs-4.10.5/lib|g" \
+  sed -e "s|JDK_HOME|${jdk// /%20}|g" \
+    -e "s|VISITORS|$visitors|g" -e "s|LIB|$oracle/spotbugs-4.10.5/lib|g" \
     -e "s|SOURCES|$(dirname "$oracle")/upstream/spotbugsTestCases/src/java|g" \
     -e "s|TESTCASES|$oracle/testcases|g" -e"s|FILES|@ROOT@/tests/cli/files|g" <<<"$1"
 }
