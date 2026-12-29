@@ -136,10 +136,9 @@ jobs:
           git commit -m "Packages of $GITHUB_REF_NAME"
           git push origin master
 
-          curl -fsSLo original.pom https://repo1.maven.org/maven2/com/github/spotbugs/spotbugs/4.10.5/spotbugs-4.10.5.pom
           git fetch origin gh-pages && git worktree add pages gh-pages ||
             git worktree add --orphan -b gh-pages pages
-          python3 tools/release/maven-repository.py pages/maven "4.10.5-rs.$version" dist/spotbugs.jar original.pom
+          python3 tools/release/maven-repository.py pages/maven "4.10.5-rs.$version" dist/spotbugs.jar
           touch pages/.nojekyll
           git -C pages add -A
           git -C pages commit -m "$GITHUB_REF_NAME"
