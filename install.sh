@@ -34,7 +34,8 @@ if [ -z "$expected" ] || [ "$expected" != "$actual" ]; then
   exit 1
 fi
 case "$archive" in
-  *.zip) unzip -q "$work/$archive" -d "$work" ;;
+  # Git Bash often lacks unzip, and its own tar cannot read zip files.
+  *.zip) "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf "$(cygpath -m "$work/$archive")" -C "$(cygpath -m "$work")" ;;
   *) tar -xzf "$work/$archive" -C "$work" ;;
 esac
 mkdir -p "$directory"
