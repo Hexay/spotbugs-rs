@@ -95,7 +95,7 @@ Keep the SpotBugs plugin, and replace the version of SpotBugs that it uses in `p
 
 | | |
 |---|---|
-| Homebrew | `brew tap hexay/spotbugs-rs https://github.com/Hexay/spotbugs-rs`<br>`brew install hexay/spotbugs-rs/spotbugs-rs` |
+| Homebrew (not for Intel Macs) | `brew tap hexay/spotbugs-rs https://github.com/Hexay/spotbugs-rs`<br>`brew install hexay/spotbugs-rs/spotbugs-rs` |
 | Scoop | `scoop bucket add spotbugs-rs https://github.com/Hexay/spotbugs-rs`<br>`scoop install spotbugs-rs/spotbugs-rs` |
 | Docker | `docker run --rm -v "$PWD:/work" ghcr.io/hexay/spotbugs-rs -textui app.jar` |
 | Cargo | `cargo install --git https://github.com/Hexay/spotbugs-rs` |
