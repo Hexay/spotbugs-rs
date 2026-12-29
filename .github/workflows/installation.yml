@@ -115,11 +115,12 @@ jobs:
           echo "VERSION=${version#v}" >>"$GITHUB_ENV"
       - name: Gradle
         run: |
-          gradle -p tests/install "-Pport=$VERSION" --console=plain spotbugsMain | tee gradle.log
+          gradle -p tests/install "-Pport=$VERSION" --console=plain spotbugsMain 2>&1 | tee gradle.log
           grep 'spotbugs-rs: run by the port' gradle.log
           grep '<BugInstance' tests/install/build/reports/spotbugs/main.xml
       - name: Maven
+        if: ${{ !cancelled() }}
         run: |
-          mvn -B -f tests/install/pom.xml "-Dport=$VERSION" compile spotbugs:spotbugs | tee maven.log
+          mvn -B -f tests/install/pom.xml "-Dport=$VERSION" compile spotbugs:spotbugs 2>&1 | tee maven.log
           grep 'spotbugs-rs: run by the port' maven.log
           grep '<BugInstance' tests/install/target/spotbugsXml.xml
