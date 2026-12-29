@@ -70,14 +70,16 @@ jobs:
           for tool in coreutils gnu-sed findutils; do
             echo "$(brew --prefix)/opt/$tool/libexec/gnubin" >>"$GITHUB_PATH"
           done
+      # Reports show these times, and a cached one would show those of an earlier checkout.
+      - run: find tests/cli/files -exec touch -d 2026-01-01T00:00:00Z {} +
       # What Java prints does not change, and takes most of the time.
       - uses: actions/cache@v6
         with:
           path: |
             oracle
             upstream
-          key: oracle-3-${{ inputs.os }}-${{ matrix.suite.name }}-${{ hashFiles('tests/cli/**', 'tools/parity*.*', 'tools/mask.sh') }}
-          restore-keys: oracle-3-${{ inputs.os }}-${{ matrix.suite.name }}-
+          key: oracle-4-${{ inputs.os }}-${{ matrix.suite.name }}-${{ hashFiles('tests/cli/**', 'tools/parity*.*', 'tools/mask.sh') }}
+          restore-keys: oracle-4-${{ inputs.os }}-${{ matrix.suite.name }}-
       - run: bash tools/fetch-oracle.sh
       - uses: actions/download-artifact@v8
         with:
