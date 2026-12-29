@@ -1,0 +1,20 @@
+{
+    "version": "0.1.0",
+    "description": "Unofficial Rust port of SpotBugs, which finds bugs in Java programs",
+    "homepage": "https://github.com/Hexay/spotbugs-rs",
+    "license": "LGPL-2.1-or-later",
+    "suggest": {
+        "JDK": [
+            "java/temurin17-jdk",
+            "java/openjdk17"
+        ]
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Hexay/spotbugs-rs/releases/download/v0.1.0/spotbugs-rs-x86_64-pc-windows-msvc.zip",
+            "hash": "834e14c5349a8f1170e898346b3c033930e2b474dabb960efa496aa4c4d252ab"
+        }
+    },
+    "extract_dir": "spotbugs-rs-x86_64-pc-windows-msvc",
+    "bin": "spotbugs.exe"
+}
