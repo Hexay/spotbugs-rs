@@ -38,7 +38,8 @@ uses Java.
 ## The other programs
 
 The programs in SpotBugs' `bin` directory are included. The name of the executable selects one: a copy or
-link named `fb`, `computeBugHistory`, `unionBugs` and so on behaves like that script.
+link named `fb`, `computeBugHistory`, `unionBugs` and so on behaves like that script. These were compared on
+Windows only; on Linux and macOS the text of some errors can differ.
 
 To replace a whole installation, put the executable into its `bin`, next to `lib`.
 

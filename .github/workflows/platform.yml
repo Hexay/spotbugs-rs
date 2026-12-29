@@ -76,8 +76,8 @@ jobs:
           path: |
             oracle
             upstream
-          key: oracle-2-${{ inputs.os }}-${{ matrix.suite.name }}-${{ hashFiles('tests/cli/**', 'tools/parity*.*', 'tools/mask.sh') }}
-          restore-keys: oracle-2-${{ inputs.os }}-${{ matrix.suite.name }}-
+          key: oracle-3-${{ inputs.os }}-${{ matrix.suite.name }}-${{ hashFiles('tests/cli/**', 'tools/parity*.*', 'tools/mask.sh') }}
+          restore-keys: oracle-3-${{ inputs.os }}-${{ matrix.suite.name }}-
       - run: bash tools/fetch-oracle.sh
       - uses: actions/download-artifact@v8
         with:

@@ -61,7 +61,7 @@ def mask(text, started_ms):
     text = re.sub(
         rb"(?m)^[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4},? [0-9]{1,2}:[0-9]{2}:[0-9]{2}(?:.|\xe2\x80\xaf)[AP]M (edu\.umd)",
         rb"LOGTIME \1", text)
-    text = re.sub(rb"([\\]spotbugs)[0-9]+\.zip", rb"\1*.zip", text)
+    text = re.sub(rb"([\\/]spotbugs)[0-9]+\.zip", rb"\1*.zip", text)
     plain = native_root.encode()
     text = text.replace(plain, b"@ROOT@")
     # Two backslashes in JSON.

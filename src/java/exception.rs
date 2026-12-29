@@ -7,16 +7,26 @@ use std::sync::OnceLock;
 use super::LINE_END;
 use crate::installation;
 
-/// The frames of `Files.newByteChannel` in Java 11 on Windows, when a file cannot be opened.
+/// The frames of `Files.newByteChannel` in Java 11 when a file cannot be opened.
 macro_rules! frames_of_open {
     ($($caller:literal),*) => {
-        &[
-            "java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)",
-            "java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)",
-            "java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)",
-            "java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:235)",
-            $($caller),*
-        ]
+        if cfg!(windows) {
+            &[
+                "java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)",
+                "java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)",
+                "java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)",
+                "java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:235)",
+                $($caller),*
+            ]
+        } else {
+            &[
+                "java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)",
+                "java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)",
+                "java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:116)",
+                "java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:219)",
+                $($caller),*
+            ]
+        }
     };
 }
 
@@ -70,8 +80,15 @@ impl JavaException {
             _ => "java.nio.file.FileSystemException",
         };
         let path = path.display().to_string();
-        let path = if cfg!(windows) { path.replace('/', "\\") } else { path };
-        Self::new(class, &path, frames)
+        let message = if cfg!(windows) {
+            path.replace('/', "\\")
+        } else if class.ends_with("FileSystemException") {
+            let reason = error.to_string();
+            format!("{path}: {}", reason.split(" (os error").next().unwrap_or_default())
+        } else {
+            path
+        };
+        Self::new(class, &message, frames)
     }
 
     /// Adds the frames of the callers, to the causes too.

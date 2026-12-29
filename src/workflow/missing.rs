@@ -13,6 +13,7 @@ const OPEN: [&str; 4] = [
     "java.base/java.io.FileInputStream.<init>(FileInputStream.java:112)",
 ];
 
+// TODO: on Linux and macOS the first six are others.
 const OPEN_ZIP: [&str; 13] = [
     "java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)",
     "java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)",
@@ -35,8 +36,12 @@ const NO_DIRECTORY: i32 = 3;
 /// Of `new FileInputStream`.
 pub fn of_stream(path: &str, error: &Error) -> Result<JavaException, Stop> {
     known(path, error)?;
-    let place = if error.raw_os_error() == Some(NO_DIRECTORY) { "path" } else { "file" };
-    let message = format!("{path} (The system cannot find the {place} specified)");
+    let reason = match error.raw_os_error() {
+        _ if !cfg!(windows) => "No such file or directory",
+        Some(NO_DIRECTORY) => "The system cannot find the path specified",
+        _ => "The system cannot find the file specified",
+    };
+    let message = format!("{path} ({reason})");
     Ok(JavaException::new("java.io.FileNotFoundException", &message, &OPEN))
 }
 

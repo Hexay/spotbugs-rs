@@ -21,7 +21,7 @@ mask() {
     -e '/<BugCollection /s/ analysisTimestamp="[^"]*"/ analysisTimestamp="*"/' \
     -e '/<FindBugsSummary /s/ (cpu_seconds|clock_seconds|peak_mbytes|alloc_mbytes|gc_seconds)="[^"]*"/ \1="*"/g' \
     -e 's/^[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4},? [0-9]{1,2}:[0-9]{2}:[0-9]{2}.[AP]M (edu\.umd)/LOGTIME \1/' \
-    -e 's/([\]spotbugs)[0-9]+\.zip/\1*.zip/g' \
+    -e 's/([\/]spotbugs)[0-9]+\.zip/\1*.zip/g' \
     -e "s|$written|@OUT@|g" \
     -e "s|${written//\//$backslash}|@OUT@|g" \
     -e "s|$native_root|@ROOT@|g" \
